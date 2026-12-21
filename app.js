@@ -942,7 +942,7 @@ function renderOrderHistory() {
             target="_blank"
             rel="noopener noreferrer"
             class="copy-btn"
-          >Avisar 47 99900-8288</a>
+          >Avisar 47 99915-8919</a>
           <button type="button" class="copy-btn" data-print-history="${idx}">Recibo</button>
         </div>
       </article>

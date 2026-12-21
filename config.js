@@ -16,10 +16,10 @@ export const BRAND_CONFIG = {
   tagline: 'Cápsulas Artesanais de Chá Gourmet',
 
   // 👉 ALTERE AQUI SEU WHATSAPP PRINCIPAL DE ATENDIMENTO (55 + DDD + 9 dígitos)
-  whatsappNumber: '5547999158919',
+  whatsappNumber: '5547991688741',
 
   // 👉 WHATSAPP DE CONTROLE INTERNO (aviso de novo pedido + recibo para produção)
-  controlWhatsappNumber: '5547999008288',
+  controlWhatsappNumber: '5547999158919',
 
   // 👉 ALTERE AQUI SEU @ DO INSTAGRAM (com @)
   instagramHandle: '@capsulasgourmet.chas',
