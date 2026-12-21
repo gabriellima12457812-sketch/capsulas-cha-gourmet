@@ -495,15 +495,38 @@
           </div>
         </div>
 
+        <div class="receipt-strip" id="order-receipt-strip">
+          <div>
+            <span class="receipt-strip-label">Recibo de Controle • Pedido Nº</span>
+            <strong class="receipt-strip-code" id="order-number-display">#PED-0000-001</strong>
+          </div>
+          <span class="receipt-strip-date" id="order-date-display"></span>
+        </div>
+
         <div class="wa-preview-box">
-          <div class="wa-preview-label">Prévia da mensagem formatada</div>
+          <div class="wa-preview-label">Prévia da mensagem / recibo do pedido</div>
           <pre class="wa-preview-text" id="wa-preview-text"></pre>
+        </div>
+
+        <div class="receipt-extra-actions">
+          <button type="button" class="btn btn-quiet btn-sm" id="btn-print-receipt">
+            Salvar / Imprimir Recibo
+          </button>
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-control btn-sm"
+            id="btn-notify-control"
+          >
+            Avisar Controle (47 99900-8288)
+          </a>
         </div>
       </div>
 
       <div class="modal-foot">
         <button type="button" class="btn btn-quiet" id="btn-copy-order">
-          Copiar pedido
+          Copiar recibo
         </button>
         <a
           href="#"
@@ -523,7 +546,7 @@
     <div class="modal-sheet modal-sheet-wide" role="dialog" aria-modal="true" aria-labelledby="studio-modal-title">
       <div class="modal-head">
         <div>
-          <p class="modal-eyebrow">Painel Interno • Instagram &amp; Produção</p>
+          <p class="modal-eyebrow">Painel Interno • Instagram, Recibos &amp; Produção</p>
           <h3 id="studio-modal-title">Área da Marca</h3>
         </div>
         <button type="button" class="modal-close" data-close-modal="brand-studio-modal" aria-label="Fechar Área da Marca">
@@ -532,7 +555,10 @@
       </div>
 
       <div class="studio-tabs" role="tablist" aria-label="Seções da Área da Marca">
-        <button type="button" class="studio-tab is-active" role="tab" aria-selected="true" data-studio-tab="bio">
+        <button type="button" class="studio-tab is-active" role="tab" aria-selected="true" data-studio-tab="recibo">
+          Recibo &amp; Controle
+        </button>
+        <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-tab="bio">
           Bio &amp; Destaques
         </button>
         <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-tab="reels">
@@ -544,8 +570,84 @@
       </div>
 
       <div class="modal-body studio-body">
+        <!-- Aba 0: Gerador de Recibo de Venda & Aviso de Controle -->
+        <section class="studio-panel" id="studio-panel-recibo" role="tabpanel">
+          <div class="studio-group">
+            <div class="receipt-studio-head">
+              <div>
+                <h4>Gerador de Recibo &amp; Aviso de Pedido</h4>
+                <p class="studio-hint">
+                  Gera o número do pedido e envia o aviso de controle direto para o WhatsApp <strong>(47) 99900-8288</strong>.
+                </p>
+              </div>
+              <button type="button" class="copy-btn" id="btn-new-receipt-num">Gerar novo nº</button>
+            </div>
+
+            <div class="receipt-form-grid">
+              <div class="field-group">
+                <label for="rec-order-num">Nº do Pedido</label>
+                <input type="text" id="rec-order-num" readonly />
+              </div>
+              <div class="field-group">
+                <label for="rec-channel">Canal da Venda</label>
+                <input type="text" id="rec-channel" value="Instagram / WhatsApp" placeholder="Ex.: Mercado Livre, Instagram..." />
+              </div>
+              <div class="field-group">
+                <label for="rec-customer">Nome do Cliente</label>
+                <input type="text" id="rec-customer" placeholder="Ex.: Ana Paula" />
+              </div>
+              <div class="field-group">
+                <label for="rec-kit">Kit / Quantidade</label>
+                <input type="text" id="rec-kit" value="Caixa Clássica (10 cápsulas)" />
+              </div>
+              <div class="field-group">
+                <label for="rec-shape">Formato das Cápsulas</label>
+                <input type="text" id="rec-shape" value="Rosas" />
+              </div>
+              <div class="field-group">
+                <label for="rec-total">Valor Total (R$)</label>
+                <input type="text" id="rec-total" value="R$ 39,00" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="rec-items">Sabores e Observações</label>
+              <textarea id="rec-items" rows="2" placeholder="Ex.: 4x Hibisco Cítrico, 3x Morango, 3x Chá Verde + Creatina"></textarea>
+            </div>
+
+            <div class="wa-preview-box">
+              <div class="wa-preview-label">Recibo de Controle Pronto (WhatsApp 47 99900-8288)</div>
+              <pre class="wa-preview-text" id="rec-preview-text"></pre>
+            </div>
+
+            <div class="receipt-studio-actions">
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp btn-sm"
+                id="btn-studio-send-control"
+              >
+                Avisar Controle no WhatsApp (47 99900-8288)
+              </a>
+              <button type="button" class="btn btn-quiet btn-sm" id="btn-studio-copy-receipt">
+                Copiar recibo
+              </button>
+              <button type="button" class="btn btn-quiet btn-sm" id="btn-studio-print-receipt">
+                Imprimir / PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-group">
+            <h4>Últimos Pedidos Registrados</h4>
+            <p class="studio-hint">Salvos neste navegador para conferência rápida.</p>
+            <div class="order-history-list" id="order-history-list"></div>
+          </div>
+        </section>
+
         <!-- Aba 1: Bio e Destaques -->
-        <section class="studio-panel" id="studio-panel-bio" role="tabpanel">
+        <section class="studio-panel" id="studio-panel-bio" role="tabpanel" hidden>
           <div class="studio-group">
             <h4>Opções de Bio para o Instagram</h4>
             <div class="copy-cards-grid" id="studio-bio-list"></div>

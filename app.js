@@ -5,6 +5,8 @@ import { BRAND_CONFIG, BRAND_STUDIO_DATA } from './config.js';
 // ============================================================================
 
 const REELS_STORAGE_KEY = 'cha_gourmet_reels_checklist_v1';
+const ORDERS_STORAGE_KEY = 'cha_gourmet_orders_history_v1';
+const ORDER_SEQ_KEY = 'cha_gourmet_order_seq_v1';
 
 const state = {
   selectedKitId: 'classica', // Mais vendida pré-selecionada
@@ -13,7 +15,10 @@ const state = {
   selectedShapeId: BRAND_CONFIG.shapes[0].id,
   customerName: '',
   customerNotes: '',
+  currentOrderNumber: '',
+  currentOrderDate: '',
   reelsDone: loadReelsProgress(),
+  ordersHistory: loadOrdersHistory(),
 };
 
 // ============================================================================
@@ -72,6 +77,61 @@ function saveReelsProgress() {
   } catch {
     // ignora caso storage esteja indisponível
   }
+}
+
+function loadOrdersHistory() {
+  try {
+    const saved = localStorage.getItem(ORDERS_STORAGE_KEY);
+    return saved ? JSON.parse(saved) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveOrdersHistory() {
+  try {
+    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(state.ordersHistory.slice(0, 20)));
+  } catch {
+    // ignora caso storage esteja indisponível
+  }
+}
+
+function formatDateTimeBR(date = new Date()) {
+  return date.toLocaleString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
+function generateOrderNumber() {
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, '0');
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  let seq = 1;
+  try {
+    const prev = Number(localStorage.getItem(ORDER_SEQ_KEY) || '0');
+    seq = prev + 1;
+    localStorage.setItem(ORDER_SEQ_KEY, String(seq));
+  } catch {
+    seq = Math.floor(100 + Math.random() * 899);
+  }
+  const suffix = String(seq).padStart(3, '0');
+  return `#PED-${dd}${mm}-${suffix}`;
+}
+
+function recordOrderInHistory(order) {
+  const existsIdx = state.ordersHistory.findIndex((o) => o.orderNumber === order.orderNumber);
+  if (existsIdx >= 0) {
+    state.ordersHistory[existsIdx] = order;
+  } else {
+    state.ordersHistory.unshift(order);
+  }
+  state.ordersHistory = state.ordersHistory.slice(0, 20);
+  saveOrdersHistory();
+  renderOrderHistory();
 }
 
 let toastTimer = null;
@@ -152,17 +212,61 @@ const SHAPE_SVGS = {
 };
 
 // ============================================================================
-// FORMATAÇÃO DA MENSAGEM DO WHATSAPP
+// FORMATAÇÃO DA MENSAGEM DO WHATSAPP & RECIBO DE CONTROLE
 // ============================================================================
 
-function buildWhatsAppMessage() {
+function getPickedFlavorsSummaryLines() {
+  const kit = getSelectedKit();
+  const totalSelected = getTotalSelectedCapsules();
+  const pickedFlavors = BRAND_CONFIG.flavors.filter((f) => state.flavorQuantities[f.id] > 0);
+  if (pickedFlavors.length === 0) {
+    return ['• (Sabores a combinar / mix variado)'];
+  }
+  const list = pickedFlavors.map((flavor) => {
+    const qty = state.flavorQuantities[flavor.id];
+    let suffix = '';
+    if (flavor.hasCreatineOption) {
+      suffix = state.includeCreatine
+        ? ` — com ${BRAND_CONFIG.creatineLabel}`
+        : ' — sem creatina';
+    }
+    return `• ${qty}x ${flavor.name}${suffix}`;
+  });
+  const missing = kit.capsules - totalSelected;
+  if (missing > 0) {
+    list.push(`• + ${missing}x a combinar no atendimento`);
+  }
+  return list;
+}
+
+function getCurrentStorefrontOrderObject() {
   const kit = getSelectedKit();
   const shape = getSelectedShape();
-  const totalSelected = getTotalSelectedCapsules();
-  const totalPrice = calculateTotalPrice();
+  const orderNumber = state.currentOrderNumber || generateOrderNumber();
+  const dateStr = state.currentOrderDate || formatDateTimeBR();
+  state.currentOrderNumber = orderNumber;
+  state.currentOrderDate = dateStr;
+
+  return {
+    orderNumber,
+    dateStr,
+    channel: 'Vitrine Online',
+    customer: state.customerName.trim() || 'Não informado',
+    kit: `${kit.name} (${kit.capsules} cápsulas)`,
+    shape: shape.name,
+    items: getPickedFlavorsSummaryLines().join('\n'),
+    notes: state.customerNotes.trim(),
+    total: formatBRL(calculateTotalPrice()),
+  };
+}
+
+function buildWhatsAppMessage() {
+  const order = getCurrentStorefrontOrderObject();
 
   const lines = [
     `Olá! Gostaria de encomendar um kit da *${BRAND_CONFIG.brandName}* ☕✨`,
+    `*Pedido Nº:* ${order.orderNumber}`,
+    `*Data:* ${order.dateStr}`,
     '',
   ];
 
@@ -170,47 +274,116 @@ function buildWhatsAppMessage() {
     lines.push(`*Cliente:* ${state.customerName.trim()}`);
   }
 
-  lines.push(`*Kit escolhido:* ${kit.name} (${kit.capsules} cápsulas)`);
-  lines.push(`*Formato das cápsulas:* ${shape.name}`);
+  lines.push(`*Kit escolhido:* ${order.kit}`);
+  lines.push(`*Formato das cápsulas:* ${order.shape}`);
   lines.push('');
   lines.push('*Sabores selecionados:*');
+  lines.push(order.items);
 
-  const pickedFlavors = BRAND_CONFIG.flavors.filter((f) => state.flavorQuantities[f.id] > 0);
-  if (pickedFlavors.length === 0) {
-    lines.push('• (Ainda não escolhi os sabores — pode sugerir um mix variado?)');
-  } else {
-    pickedFlavors.forEach((flavor) => {
-      const qty = state.flavorQuantities[flavor.id];
-      let suffix = '';
-      if (flavor.hasCreatineOption) {
-        suffix = state.includeCreatine
-          ? ` — com ${BRAND_CONFIG.creatineLabel}`
-          : ' — sem creatina';
-      }
-      lines.push(`• ${qty}x ${flavor.name}${suffix}`);
-    });
-
-    const missing = kit.capsules - totalSelected;
-    if (missing > 0) {
-      lines.push(`• + ${missing}x a combinar no atendimento`);
-    }
-  }
-
-  if (state.customerNotes.trim()) {
+  if (order.notes) {
     lines.push('');
-    lines.push(`*Observações:* ${state.customerNotes.trim()}`);
+    lines.push(`*Observações:* ${order.notes}`);
   }
 
   lines.push('');
-  lines.push(`*Valor total estimado:* ${formatBRL(totalPrice)}`);
-  lines.push('_Pedido montado pela vitrine online (100% sem açúcar)._');
+  lines.push(`*Valor total estimado:* ${order.total}`);
+  lines.push(`_Recibo de controle ${order.orderNumber} — ${BRAND_CONFIG.instagramHandle}_`);
 
   return lines.join('\n');
 }
 
-function buildWhatsAppUrl(message) {
-  const phone = cleanPhoneNumber(BRAND_CONFIG.whatsappNumber);
+function buildControlReceiptMessage(order) {
+  const lines = [
+    `🔔 *NOVO PEDIDO CHEGOU! (CONTROLE)*`,
+    `🧾 *Recibo / Pedido Nº:* ${order.orderNumber}`,
+    `📅 *Data:* ${order.dateStr}`,
+    `📌 *Canal:* ${order.channel || 'Vitrine Online'}`,
+    '',
+    `👤 *Cliente:* ${order.customer || 'Não informado'}`,
+    `📦 *Kit:* ${order.kit}`,
+    `🌸 *Formato:* ${order.shape}`,
+    '',
+    `🍵 *Sabores / Detalhes:*`,
+    order.items || '• Mix variado',
+  ];
+
+  if (order.notes) {
+    lines.push('');
+    lines.push(`📝 *Observações:* ${order.notes}`);
+  }
+
+  lines.push('');
+  lines.push(`💰 *Valor Total:* ${order.total}`);
+  lines.push(`_Apenas controle interno de produção (${BRAND_CONFIG.brandName})._`);
+
+  return lines.join('\n');
+}
+
+function buildWhatsAppUrl(message, customNumber = null) {
+  const phone = cleanPhoneNumber(customNumber || BRAND_CONFIG.whatsappNumber);
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
+
+function buildControlWhatsAppUrl(order) {
+  const number = BRAND_CONFIG.controlWhatsappNumber || BRAND_CONFIG.whatsappNumber;
+  return buildWhatsAppUrl(buildControlReceiptMessage(order), number);
+}
+
+function printSalesReceipt(order) {
+  const win = window.open('', '_blank', 'width=460,height=680');
+  if (!win) {
+    showToast('Permita pop-ups para salvar/imprimir o recibo.');
+    return;
+  }
+  const safe = (str) =>
+    String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+  win.document.write(`<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Recibo ${safe(order.orderNumber)} — ${safe(BRAND_CONFIG.brandName)}</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #faf6f0; color: #2a201b; margin: 0; padding: 24px; }
+    .receipt { max-width: 390px; margin: 0 auto; background: #fffdf9; border: 1.5px solid #dfd3c6; border-radius: 18px; padding: 22px; }
+    .top { text-align: center; border-bottom: 1.5px dashed #d5c6b7; padding-bottom: 14px; margin-bottom: 14px; }
+    .top h1 { margin: 0; font-family: Georgia, serif; font-size: 22px; color: #2a201b; }
+    .top small { display: block; color: #8a796e; font-size: 12px; margin-top: 2px; }
+    .badge { display: inline-block; margin-top: 10px; padding: 5px 12px; border-radius: 999px; background: #f7e9ed; color: #a53d55; font-weight: 700; font-size: 13px; }
+    .row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 5px 0; }
+    .row span { color: #65564d; }
+    .items { margin: 12px 0; padding: 12px; background: #faf6f0; border-radius: 10px; font-size: 13px; white-space: pre-wrap; line-height: 1.5; }
+    .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1.5px dashed #d5c6b7; padding-top: 12px; margin-top: 12px; font-size: 16px; font-weight: 700; }
+    .total strong { font-size: 21px; color: #a53d55; }
+    .foot { text-align: center; font-size: 11px; color: #8a796e; margin-top: 14px; line-height: 1.45; }
+    .actions { max-width: 390px; margin: 14px auto 0; display: flex; gap: 8px; }
+    .actions button { flex: 1; padding: 11px; border-radius: 999px; border: none; font-weight: 700; cursor: pointer; background: #a53d55; color: #fff; font-size: 13px; }
+    @media print { body { background: #fff; padding: 0; } .actions { display: none; } .receipt { border: none; } }
+  </style>
+</head>
+<body>
+  <div class="receipt">
+    <div class="top">
+      <h1>${safe(BRAND_CONFIG.brandName)}</h1>
+      <small>${safe(BRAND_CONFIG.instagramHandle)} • Recibo de Pedido (Controle)</small>
+      <div class="badge">${safe(order.orderNumber)}</div>
+    </div>
+    <div class="row"><span>Data/Hora</span><strong>${safe(order.dateStr)}</strong></div>
+    <div class="row"><span>Canal</span><strong>${safe(order.channel)}</strong></div>
+    <div class="row"><span>Cliente</span><strong>${safe(order.customer)}</strong></div>
+    <div class="row"><span>Kit</span><strong>${safe(order.kit)}</strong></div>
+    <div class="row"><span>Formato</span><strong>${safe(order.shape)}</strong></div>
+    <div class="items">${safe(order.items)}${order.notes ? '\n\nObs.: ' + safe(order.notes) : ''}</div>
+    <div class="total"><span>Valor Total</span><strong>${safe(order.total)}</strong></div>
+    <div class="foot">Produção artesanal sob encomenda • 100% Sem Açúcar<br/>Conservar em local seco (15–25 °C) • Nunca refrigerar</div>
+  </div>
+  <div class="actions"><button onclick="window.print()">Imprimir / Salvar PDF</button></div>
+</body>
+</html>`);
+  win.document.close();
 }
 
 // ============================================================================
@@ -636,6 +809,9 @@ function syncOrderModalContent() {
   const alertText = document.getElementById('modal-incomplete-text');
   const previewEl = document.getElementById('wa-preview-text');
   const confirmLink = document.getElementById('btn-confirm-whatsapp');
+  const controlLink = document.getElementById('btn-notify-control');
+  const numDisplay = document.getElementById('order-number-display');
+  const dateDisplay = document.getElementById('order-date-display');
 
   if (alertBox && alertText) {
     if (remaining > 0) {
@@ -649,9 +825,13 @@ function syncOrderModalContent() {
     }
   }
 
+  const order = getCurrentStorefrontOrderObject();
   const msg = buildWhatsAppMessage();
+  if (numDisplay) numDisplay.textContent = order.orderNumber;
+  if (dateDisplay) dateDisplay.textContent = order.dateStr;
   if (previewEl) previewEl.textContent = msg;
   if (confirmLink) confirmLink.href = buildWhatsAppUrl(msg);
+  if (controlLink) controlLink.href = buildControlWhatsAppUrl(order);
 }
 
 function openModal(modalId) {
@@ -672,6 +852,10 @@ function closeModal(modalId) {
 }
 
 function openOrderReviewModal() {
+  // Gera novo número de pedido ao iniciar um novo fechamento
+  state.currentOrderNumber = generateOrderNumber();
+  state.currentOrderDate = formatDateTimeBR();
+
   const modalName = document.getElementById('modal-customer-name');
   const modalNotes = document.getElementById('modal-customer-notes');
   if (modalName) modalName.value = state.customerName;
@@ -682,10 +866,103 @@ function openOrderReviewModal() {
 }
 
 // ============================================================================
-// ÁREA DA MARCA (INSTAGRAM & PRODUÇÃO)
+// ÁREA DA MARCA (RECIBO & CONTROLE + INSTAGRAM & PRODUÇÃO)
 // ============================================================================
 
+function getStudioReceiptOrder() {
+  const orderNumber = document.getElementById('rec-order-num')?.value.trim() || generateOrderNumber();
+  return {
+    orderNumber,
+    dateStr: formatDateTimeBR(),
+    channel: document.getElementById('rec-channel')?.value.trim() || 'Instagram / WhatsApp',
+    customer: document.getElementById('rec-customer')?.value.trim() || 'Não informado',
+    kit: document.getElementById('rec-kit')?.value.trim() || 'Caixa Clássica (10 cápsulas)',
+    shape: document.getElementById('rec-shape')?.value.trim() || 'Rosas',
+    items: document.getElementById('rec-items')?.value.trim() || '• Mix variado',
+    notes: '',
+    total: document.getElementById('rec-total')?.value.trim() || 'R$ 39,00',
+  };
+}
+
+function syncStudioReceiptPreview() {
+  const order = getStudioReceiptOrder();
+  const preview = document.getElementById('rec-preview-text');
+  const sendLink = document.getElementById('btn-studio-send-control');
+  if (preview) preview.textContent = buildControlReceiptMessage(order);
+  if (sendLink) sendLink.href = buildControlWhatsAppUrl(order);
+}
+
+function hydrateStudioReceiptFromCurrentKit(forceNewNumber = false) {
+  const numInput = document.getElementById('rec-order-num');
+  const customerInput = document.getElementById('rec-customer');
+  const kitInput = document.getElementById('rec-kit');
+  const shapeInput = document.getElementById('rec-shape');
+  const totalInput = document.getElementById('rec-total');
+  const itemsInput = document.getElementById('rec-items');
+
+  if (numInput && (forceNewNumber || !numInput.value)) {
+    numInput.value = generateOrderNumber();
+  }
+  const kit = getSelectedKit();
+  const shape = getSelectedShape();
+  if (customerInput && state.customerName.trim()) customerInput.value = state.customerName.trim();
+  if (kitInput) kitInput.value = `${kit.name} (${kit.capsules} cápsulas)`;
+  if (shapeInput) shapeInput.value = shape.name;
+  if (totalInput) totalInput.value = formatBRL(calculateTotalPrice());
+  if (itemsInput) {
+    const picked = getPickedFlavorsSummaryLines().join('\n');
+    itemsInput.value = state.customerNotes.trim()
+      ? `${picked}\nObs.: ${state.customerNotes.trim()}`
+      : picked;
+  }
+  syncStudioReceiptPreview();
+}
+
+function renderOrderHistory() {
+  const container = document.getElementById('order-history-list');
+  if (!container) return;
+
+  if (!state.ordersHistory.length) {
+    container.innerHTML =
+      '<p class="history-empty">Nenhum pedido enviado ainda neste navegador. Assim que enviar ou emitir um recibo, ele aparece aqui.</p>';
+    return;
+  }
+
+  container.innerHTML = state.ordersHistory
+    .map(
+      (order, idx) => `
+      <article class="history-card">
+        <div class="history-meta">
+          <strong>${order.orderNumber} • ${order.total}</strong>
+          <span>${order.customer} — ${order.kit} (${order.dateStr})</span>
+        </div>
+        <div class="history-actions">
+          <a
+            href="${buildControlWhatsAppUrl(order)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="copy-btn"
+          >Avisar 47 99900-8288</a>
+          <button type="button" class="copy-btn" data-print-history="${idx}">Recibo</button>
+        </div>
+      </article>
+    `
+    )
+    .join('');
+
+  container.querySelectorAll('[data-print-history]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const order = state.ordersHistory[Number(btn.dataset.printHistory)];
+      if (order) printSalesReceipt(order);
+    });
+  });
+}
+
 function renderBrandStudio() {
+  // 0. Recibo & Controle
+  hydrateStudioReceiptFromCurrentKit(true);
+  renderOrderHistory();
+
   // 1. Opções de Bio
   const bioContainer = document.getElementById('studio-bio-list');
   if (bioContainer) {
@@ -862,12 +1139,56 @@ function bindEvents() {
   });
 
   document.getElementById('btn-copy-order')?.addEventListener('click', (e) => {
+    recordOrderInHistory(getCurrentStorefrontOrderObject());
     copyTextToClipboard(buildWhatsAppMessage(), e.currentTarget);
   });
 
-  // Área da Marca
+  document.getElementById('btn-confirm-whatsapp')?.addEventListener('click', () => {
+    recordOrderInHistory(getCurrentStorefrontOrderObject());
+  });
+
+  document.getElementById('btn-notify-control')?.addEventListener('click', () => {
+    recordOrderInHistory(getCurrentStorefrontOrderObject());
+  });
+
+  document.getElementById('btn-print-receipt')?.addEventListener('click', () => {
+    const order = getCurrentStorefrontOrderObject();
+    recordOrderInHistory(order);
+    printSalesReceipt(order);
+  });
+
+  // Área da Marca + Gerador de Recibo & Controle
   document.getElementById('open-brand-studio')?.addEventListener('click', () => {
+    hydrateStudioReceiptFromCurrentKit(false);
+    renderOrderHistory();
     openModal('brand-studio-modal');
+  });
+
+  ['rec-channel', 'rec-customer', 'rec-kit', 'rec-shape', 'rec-total', 'rec-items'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('input', syncStudioReceiptPreview);
+  });
+
+  document.getElementById('btn-new-receipt-num')?.addEventListener('click', () => {
+    const input = document.getElementById('rec-order-num');
+    if (input) input.value = generateOrderNumber();
+    syncStudioReceiptPreview();
+    showToast('Novo número de pedido gerado!');
+  });
+
+  document.getElementById('btn-studio-send-control')?.addEventListener('click', () => {
+    recordOrderInHistory(getStudioReceiptOrder());
+  });
+
+  document.getElementById('btn-studio-copy-receipt')?.addEventListener('click', (e) => {
+    const order = getStudioReceiptOrder();
+    recordOrderInHistory(order);
+    copyTextToClipboard(buildControlReceiptMessage(order), e.currentTarget);
+  });
+
+  document.getElementById('btn-studio-print-receipt')?.addEventListener('click', () => {
+    const order = getStudioReceiptOrder();
+    recordOrderInHistory(order);
+    printSalesReceipt(order);
   });
 
   setupStudioTabs();

@@ -15,9 +15,11 @@ export const BRAND_CONFIG = {
   brandName: 'Ateliê Infusão',
   tagline: 'Cápsulas Artesanais de Chá Gourmet',
 
-  // 👉 ALTERE AQUI SEU WHATSAPP (somente números: 55 + DDD + 9 dígitos)
-  // Exemplo: '5511999999999'
+  // 👉 ALTERE AQUI SEU WHATSAPP PRINCIPAL DE ATENDIMENTO (55 + DDD + 9 dígitos)
   whatsappNumber: '5547999158919',
+
+  // 👉 WHATSAPP DE CONTROLE INTERNO (aviso de novo pedido + recibo para produção)
+  controlWhatsappNumber: '5547999008288',
 
   // 👉 ALTERE AQUI SEU @ DO INSTAGRAM (com @)
   instagramHandle: '@capsulasgourmet.chas',

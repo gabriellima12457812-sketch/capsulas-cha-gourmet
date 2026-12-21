@@ -2020,3 +2020,131 @@ a {
     gap: 28px;
   }
 }
+
+/* ==========================================================================
+   RECIBO DE VENDA & AVISO DE CONTROLE INTERNO
+   ========================================================================== */
+
+.receipt-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-linen);
+  border: 1px dashed var(--border-strong);
+}
+
+.receipt-strip-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.receipt-strip-code {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--rose);
+  letter-spacing: 0.02em;
+}
+
+.receipt-strip-date {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-extra-actions,
+.receipt-studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-control {
+  background: var(--sage-soft);
+  border-color: rgba(72, 107, 85, 0.35);
+  color: var(--sage);
+}
+
+.btn-control:hover {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #fff;
+}
+
+.receipt-studio-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.receipt-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .receipt-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.order-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-empty {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-cream);
+  border: 1px solid var(--border-subtle);
+}
+
+.history-card {
+  background: var(--bg-cream);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.history-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.82rem;
+}
+
+.history-meta strong {
+  color: var(--rose);
+  font-size: 0.88rem;
+}
+
+.history-meta span {
+  color: var(--ink-secondary);
+}
+
+.history-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
