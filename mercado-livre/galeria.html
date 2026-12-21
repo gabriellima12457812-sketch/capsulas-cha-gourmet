@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kit Imagens Mercado Livre — 3 Estratégias (Kit 6 un.)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #fffdf9;
+      --linen: #f2ebe1;
+      --ink: #2a201b;
+      --muted: #65564d;
+      --rose: #a53d55;
+      --rose-soft: #f7e9ed;
+      --terra: #b86a4b;
+      --sage: #486b55;
+      --sage-soft: #e7f0e9;
+      --border: rgba(42, 32, 27, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 28px 20px 64px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      line-height: 1.08;
+    }
+    .lead { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 62ch; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--rose); color: #fff; }
+    .btn-primary:hover { background: #8b3045; }
+    .btn-quiet { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .btn-quiet:hover { border-color: var(--ink); }
+
+    /* Tabs das 3 estratégias */
+    .strategy-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .strategy-tab {
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .strategy-tab.is-active {
+      border-color: var(--rose);
+      background: #fffaf8;
+      box-shadow: 0 10px 24px -14px rgba(165, 61, 85, 0.35);
+    }
+    .tab-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .tab-name { font-weight: 700; font-size: 0.95rem; }
+    .tab-price { font-weight: 700; font-size: 1.25rem; color: var(--rose); }
+    .tab-meta { font-size: 0.8rem; color: var(--muted); }
+    .tab-profit {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    /* Bloco de SEO / Texto pronto */
+    .copy-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 820px) {
+      .copy-box { grid-template-columns: 1fr 1.35fr; }
+    }
+    .copy-col h3 { margin: 0 0 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .copy-surface {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+    }
+    .copy-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn.copied { background: var(--sage); color: #fff; border-color: var(--sage); }
+
+    /* Grade de imagens */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .card-step {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--rose);
+    }
+    .card-title { font-weight: 700; font-size: 0.94rem; margin: 0; }
+    .card-desc { font-size: 0.8rem; color: var(--muted); margin: 0 0 8px; }
+    .card-link {
+      margin-top: auto;
+      display: inline-flex;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--linen);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .card-link:hover { background: var(--rose); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div>
+        <p class="eyebrow">Mercado Livre • 1200×1200 px (Zoom Ativo)</p>
+        <h1>Kit de Imagens — 3 Estratégias (Kit 6 un.)</h1>
+        <p class="lead">
+          Todas as fotos já seguem as regras do Mercado Livre: Foto 1 em fundo branco puro (<code>#FFFFFF</code>) sem texto e Fotos 2 a 7 com explicação clara de como preparar quente/gelado em 30s, sabores, formatos e conservação.
+        </p>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-primary" href="kit-mercado-livre-3-anuncios.zip" download>
+          Baixar ZIP Mercado Livre (3 Anúncios)
+        </a>
+        <a class="btn btn-quiet" href="imagens-limpas-produto-instagram.zip" download>
+          Baixar Fotos Limpas (15 JPGs)
+        </a>
+        <a class="btn btn-quiet" href="../index.html">Voltar para a Vitrine</a>
+      </div>
+    </header>
+
+    <div class="strategy-tabs" id="strategy-tabs"></div>
+    <section class="copy-box" id="copy-box"></section>
+    <section class="grid" id="gallery-grid"></section>
+  </div>
+
+  <script>
+    const SHARED_IMAGES = [
+      {
+        step: 'Foto 3 • Modo de Uso (Destaque)',
+        title: 'Como Preparar Gelado em 30s',
+        desc: '3 passos visuais: 50 ml de água + 30s micro-ondas + coqueteleira com gelo.',
+        file: 'imagens/03_como_usar_gelado_30s.jpg',
+        dl: '03_como_usar_gelado_30s.jpg',
+      },
+      {
+        step: 'Foto 4 • Modo de Uso',
+        title: 'Como Preparar Quente na Xícara',
+        desc: '1 cápsula + 200 ml de água quente + infusão aromática de 8–10 min.',
+        file: 'imagens/04_como_usar_quente.jpg',
+        dl: '04_como_usar_quente.jpg',
+      },
+      {
+        step: 'Foto 5 • Benefícios',
+        title: '100% Sem Açúcar & Linha Fitness',
+        desc: 'Base de eritritol puro, frutas liofilizadas reais e opção +4g creatina.',
+        file: 'imagens/05_zero_acucar_beneficios.jpg',
+        dl: '05_zero_acucar_beneficios.jpg',
+      },
+      {
+        step: 'Foto 6 • Cardápio Visual',
+        title: '7 Sabores Naturais + 5 Formatos',
+        desc: 'Mostra todos os sabores e as 5 formas: Rosas, Flores, Borboletas, Corações e Cilíndrico.',
+        file: 'imagens/06_sabores_e_formatos.jpg',
+        dl: '06_sabores_e_formatos.jpg',
+      },
+      {
+        step: 'Foto 7 • Anti-Reclamação',
+        title: 'Conservação, Validade e Selagem',
+        desc: 'Selagem térmica individual, validade 60–90 dias e alerta para nunca guardar na geladeira.',
+        file: 'imagens/07_cuidados_validade_envio.jpg',
+        dl: '07_cuidados_validade_envio.jpg',
+      },
+    ];
+
+    const STRATEGIES = [
+      {
+        id: 'entrada',
+        name: 'Anúncio 1 — Preço de Entrada',
+        price: 'R$ 34,90',
+        meta: 'Anúncio Clássico • Taxas ~R$ 10,89 • Custo R$ 9,50',
+        profit: 'Lucro líquido real: ~R$ 14,51',
+        seoTitle: 'Kit 6 Cápsulas Chá Gourmet Artesanal Zero Açúcar Low Carb',
+        description: `KIT DEGUSTAÇÃO — 6 CÁPSULAS ARTESANAIS DE CHÁ GOURMET (100% SEM AÇÚCAR)\n\nPerfeito para conhecer nossa linha artesanal à base de eritritol puro! Prático, saboroso e pronto em segundos quente ou gelado.\n\nCOMO PREPARAR:\n• GELADO EM 30s (Destaque): Coloque 1 cápsula + 50 ml de água em um copo, leve 30 segundos ao micro-ondas e despeje na coqueteleira com bastante gelo e 150 ml de água gelada.\n• QUENTE: Coloque 1 cápsula + 200 ml de água quente, mexa suavemente e aguarde 8 a 10 minutos de infusão.\n\nDIFERENCIAIS:\n• 100% Sem Açúcar (base de eritritol puro — ideal para dieta low carb)\n• Frutas liofilizadas e ervas selecionadas\n• Selagem térmica individual contra umidade + envio em caixa rígida\n• Opção Linha Fitness (Chá Verde + Limão + 4g de creatina pura)\n\nCONSERVAÇÃO:\n• Validade: 60 a 90 dias (produção fresca sob encomenda)\n• Armazene em local seco e fresco (15 °C a 25 °C). NUNCA guarde na geladeira.`,
+        cover: {
+          step: 'Foto 1 • Capa Oficial ML (Fundo Branco)',
+          title: 'Kit 6 Cápsulas — Fundo Branco Puro',
+          desc: '100% dentro das regras do Mercado Livre (#FFFFFF sem texto).',
+          file: 'imagens/01A_capa_kit6_classico_branco.jpg',
+          dl: '01_capa_principal_fundo_branco.jpg',
+        },
+        offer: {
+          step: 'Foto 2 • Oferta de Entrada',
+          title: 'Kit Degustação 6 un. — R$ 34,90',
+          desc: 'Destaque de lançamento (R$ 5,82/un.) para acelerar primeiras vendas e avaliações.',
+          file: 'imagens/02A_oferta_entrada_34_90.jpg',
+          dl: '02_oferta_kit6_34_90.jpg',
+        },
+      },
+      {
+        id: 'ideal',
+        name: 'Anúncio 2 — Preço Ideal / Equilíbrio',
+        price: 'R$ 39,90',
+        meta: 'Anúncio Clássico • Taxas ~R$ 11,59 • Custo R$ 9,50',
+        profit: 'Lucro líquido real: ~R$ 18,81',
+        seoTitle: 'Cápsulas Artesanais Chá Gourmet 6 Un Zero Açúcar Eritritol',
+        description: `CAIXA ARTESANAL — 6 CÁPSULAS DE CHÁ GOURMET 100% SEM AÇÚCAR\n\nTransforme seu ritual de chá com frutas liofilizadas e ervas selecionadas encapsuladas à mão em base cristalina de eritritol puro.\n\nPREPARE QUENTE OU GELADO EM 30 SEGUNDOS:\n• GELADO NA COQUETELEIRA: 1 cápsula + 50 ml de água → 30s no micro-ondas → despeje no gelo com água gelada e agite!\n• QUENTE TRADICIONAL: 1 cápsula + 200 ml de água quente → mexa e aguarde infusão de 8 a 10 min.\n\nSABORES DISPONÍVEIS:\nHibisco Cítrico • Morango do Jardim • Abacaxi Refrescante • Gengibre com Limão • Camomila com Maçã • Erva-doce com Laranja • Chá Verde + Limão + Creatina (Linha Fitness).\n\nCONSERVAÇÃO E ENVIO:\n• Produção fresca sob encomenda com selagem individual térmica e caixa rígida.\n• Validade de 60 a 90 dias em local seco (15–25 °C). Nunca refrigerar.`,
+        cover: {
+          step: 'Foto 1 • Capa Oficial ML (Fundo Branco)',
+          title: 'Kit 6 Cápsulas — Fundo Branco Puro',
+          desc: '100% dentro das regras do Mercado Livre (#FFFFFF sem texto).',
+          file: 'imagens/01A_capa_kit6_classico_branco.jpg',
+          dl: '01_capa_principal_fundo_branco.jpg',
+        },
+        offer: {
+          step: 'Foto 2 • Preço Equilíbrio',
+          title: 'Kit Artesanal 6 un. — R$ 39,90',
+          desc: 'Equilíbrio ideal entre valor percebido gourmet e margem líquida (~R$ 18,81).',
+          file: 'imagens/02B_oferta_ideal_39_90.jpg',
+          dl: '02_oferta_kit6_39_90.jpg',
+        },
+      },
+      {
+        id: 'premium',
+        name: 'Anúncio 3 — Premium Presente',
+        price: 'R$ 44,90',
+        meta: 'Anúncio Premium (Sem Juros) • Taxas ~R$ 14,53 • Custo R$ 9,50',
+        profit: 'Lucro líquido real: ~R$ 20,87',
+        seoTitle: 'Kit Presente 6 Cápsulas Chá Gourmet Zero Açúcar Caixa + Tag',
+        description: `EDIÇÃO PRESENTE — CAIXA RÍGIDA COM LAÇO, TAG E 6 CÁPSULAS DE CHÁ GOURMET (0% AÇÚCAR)\n\nUm presente criativo, sofisticado e 100% sem açúcar! Acompanha caixa rígida estruturada com laço de cetim e tag presenteável pronta para dedicar.\n\nDUAS FORMAS PRÁTICAS DE PREPARAR:\n• GELADO EM 30s: 1 cápsula + 50 ml de água → 30s no micro-ondas → coqueteleira com gelo e água gelada.\n• QUENTE: 1 cápsula + 200 ml de água quente → mexa e aguarde 8–10 min de infusão.\n\nO QUE VEM NA CAIXA:\n• 6 cápsulas artesanais à base de eritritol puro com frutas liofilizadas e ervas reais\n• Selagem térmica individual contra umidade\n• Caixa rígida presenteável + laço + tag de presente\n• Parcelamento sem juros no anúncio Premium\n\nCUIDADOS:\n• Validade de 60 a 90 dias em local seco e fresco (15–25 °C). Nunca guarde na geladeira.`,
+        cover: {
+          step: 'Foto 1 • Capa Oficial ML (Edição Presente)',
+          title: 'Kit Presente 6 un. com Laço & Tag',
+          desc: 'Fundo branco puro (#FFFFFF) destacando a embalagem presenteável.',
+          file: 'imagens/01B_capa_kit6_premium_presente_branco.jpg',
+          dl: '01_capa_principal_presente_fundo_branco.jpg',
+        },
+        offer: {
+          step: 'Foto 2 • Oferta Premium',
+          title: 'Kit Presente 6 un. — R$ 44,90',
+          desc: 'Destaca Parcelamento Sem Juros + Caixa Rígida com Laço e Tag Presente.',
+          file: 'imagens/02C_oferta_premium_44_90.jpg',
+          dl: '02_oferta_kit6_premium_44_90.jpg',
+        },
+      },
+    ];
+
+    let activeId = 'entrada';
+
+    function copyText(text, btn) {
+      navigator.clipboard?.writeText(text);
+      const old = btn.textContent;
+      btn.textContent = 'Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = old;
+        btn.classList.remove('copied');
+      }, 1600);
+    }
+
+    function render() {
+      const tabsEl = document.getElementById('strategy-tabs');
+      const copyEl = document.getElementById('copy-box');
+      const gridEl = document.getElementById('gallery-grid');
+      const current = STRATEGIES.find((s) => s.id === activeId);
+
+      tabsEl.innerHTML = STRATEGIES.map(
+        (s) => `
+          <button type="button" class="strategy-tab ${s.id === activeId ? 'is-active' : ''}" data-id="${s.id}">
+            <div class="tab-top">
+              <span class="tab-name">${s.name}</span>
+              <span class="tab-price">${s.price}</span>
+            </div>
+            <span class="tab-meta">${s.meta}</span>
+            <span class="tab-profit">${s.profit}</span>
+          </button>
+        `
+      ).join('');
+
+      tabsEl.querySelectorAll('[data-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeId = btn.dataset.id;
+          render();
+        });
+      });
+
+      copyEl.innerHTML = `
+        <div class="copy-col">
+          <h3>Título SEO Mercado Livre (${current.seoTitle.length}/60 caracteres)</h3>
+          <div class="copy-surface">${current.seoTitle}</div>
+          <button type="button" class="copy-btn" id="btn-copy-title">Copiar título</button>
+        </div>
+        <div class="copy-col">
+          <h3>Descrição Pronta para Colar no Anúncio</h3>
+          <div class="copy-surface">${current.description}</div>
+          <button type="button" class="copy-btn" id="btn-copy-desc">Copiar descrição</button>
+        </div>
+      `;
+
+      document.getElementById('btn-copy-title').addEventListener('click', (e) => copyText(current.seoTitle, e.currentTarget));
+      document.getElementById('btn-copy-desc').addEventListener('click', (e) => copyText(current.description, e.currentTarget));
+
+      const images = [current.cover, current.offer, ...SHARED_IMAGES];
+      gridEl.innerHTML = images
+        .map(
+          (img) => `
+          <article class="card">
+            <a href="${img.file}" target="_blank">
+              <img src="${img.file}" alt="${img.title}" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <span class="card-step">${img.step}</span>
+              <h3 class="card-title">${img.title}</h3>
+              <p class="card-desc">${img.desc}</p>
+              <a class="card-link" href="${img.file}" download="${img.dl}">Baixar JPG (1200×1200)</a>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    render();
+  </script>
+</body>
+</html>

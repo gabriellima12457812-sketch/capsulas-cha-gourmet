@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Custos, Taxas ML &amp; Lucro — Cápsulas de Chá Gourmet</title>
+  <meta name="description" content="Simulador interativo de custos de produção, taxas do Mercado Livre, venda direta no Pix e lucro mensal para Cápsulas Artesanais de Chá Gourmet." />
+  <meta name="theme-color" content="#FAF6F0" />
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --linen: #f2ebe1;
+      --surface: #fffdf9;
+      --ink: #2a201b;
+      --sec: #5f5047;
+      --muted: #8a796e;
+      --rose: #a53d55;
+      --rose-soft: #f7e9ed;
+      --terra: #b86a4b;
+      --amber: #c97d22;
+      --amber-soft: #fdf2e3;
+      --sage: #387550;
+      --sage-soft: #e6f2ea;
+      --border: rgba(42, 32, 27, 0.12);
+      --shadow: 0 10px 28px -12px rgba(42, 32, 27, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 44px;
+    }
+
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      margin: 0 0 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 5vw, 2.15rem);
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--sec);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-wa { background: #1f7a48; color: #fff; }
+    .btn-pdf { background: var(--surface); color: var(--ink); border-color: var(--border); }
+
+    /* Presets */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .preset-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .preset-btn {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .preset-btn.active {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #fff;
+    }
+
+    /* Card base */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .alert-79 {
+      display: none;
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .alert-79.show { display: block; }
+    .alert-79 strong { color: #9a5a0d; }
+
+    /* KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .kpi-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .kpi-val.profit { color: var(--sage); }
+    .kpi-val.negative { color: #b92b36; }
+    .kpi-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* Visual Bar */
+    .bar-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 22px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--linen);
+      border: 1px solid var(--border);
+    }
+    .bar-seg { height: 100%; transition: width 0.25s ease; }
+    .seg-cost { background: var(--terra); }
+    .seg-fee { background: var(--amber); }
+    .seg-profit { background: var(--sage); }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+    @media (min-width: 640px) {
+      .legend-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; }
+    .legend-item strong { margin-left: auto; font-variant-numeric: tabular-nums; }
+    @media (min-width: 640px) {
+      .legend-item strong { margin-left: 0; }
+    }
+
+    /* Controls */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 740px) {
+      .controls-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .link-reset {
+      background: none;
+      border: none;
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12.5px;
+      margin-bottom: 6px;
+    }
+    .field-top span { color: var(--sec); }
+    .field-top strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .field-top strong.accent { color: var(--rose); font-size: 15px; }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .seg-btn {
+      padding: 9px 6px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .seg-btn small { display: block; font-weight: 400; font-size: 11px; opacity: 0.8; margin-top: 2px; }
+    .seg-btn.active {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #fff;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--rose);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .range-hints {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      padding: 6px 0;
+      cursor: pointer;
+    }
+    .check-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .check-row input { width: 17px; height: 17px; accent-color: var(--rose); }
+
+    .breakdown {
+      margin-top: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .breakdown div { display: flex; justify-content: space-between; }
+    .breakdown .total {
+      border-top: 1px solid var(--border);
+      padding-top: 7px;
+      margin-top: 3px;
+      font-weight: 800;
+    }
+
+    /* Compare Grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .compare-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .cmp-card {
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cmp-card.active {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+    }
+    .cmp-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .cmp-price { font-size: 17px; font-weight: 800; color: var(--rose); }
+    .cmp-sub { font-size: 11.5px; color: var(--muted); }
+    .cmp-lines {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 4px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cmp-lines div { display: flex; justify-content: space-between; }
+    .cmp-profit { font-weight: 800; color: var(--sage); padding-top: 3px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Cápsulas Artesanais de Chá Gourmet</p>
+        <h1>Simulador de Custos, Taxas &amp; Lucro</h1>
+        <p class="subtitle">Toque em um cenário pronto ou deslize os controles para ver seu lucro real por venda e por mês.</p>
+      </div>
+      <div class="header-actions">
+        <button id="btn-copy-wa" class="btn btn-wa" type="button">Enviar resumo no WhatsApp</button>
+        <a class="btn btn-pdf" href="mercado-livre/Planilha_Visual_Custos_Lucro_Capsulas.pdf" download>Baixar PDF Visual</a>
+      </div>
+    </header>
+
+    <div>
+      <div class="section-label">Cenários prontos (1 toque)</div>
+      <div class="preset-strip" id="preset-strip"></div>
+    </div>
+
+    <section class="card">
+      <div id="alert-79" class="alert-79">
+        <strong>Atenção à regra dos R$ 79,00 no Mercado Livre:</strong> acima de R$ 79,00 o ML exige frete grátis pago pelo vendedor (~R$ 18–25). Mantendo até R$ 78,90 o comprador paga o frete.
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Seu lucro líquido / venda</div>
+          <div class="kpi-row">
+            <span id="kpi-profit" class="kpi-val profit">R$ 14,51</span>
+            <span id="kpi-margin" class="kpi-badge">41,6%</span>
+          </div>
+          <div id="kpi-roi" class="kpi-sub">Retorno de 153% sobre o custo</div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-label">Lucro líquido no mês</div>
+          <div class="kpi-row">
+            <span id="kpi-monthly" class="kpi-val">R$ 870,60</span>
+          </div>
+          <div id="kpi-monthly-sub" class="kpi-sub">60 vendas/mês (~2,0/dia)</div>
+        </div>
+
+        <div class="kpi">
+          <div class="kpi-label">Custo + Taxas por pedido</div>
+          <div class="kpi-row">
+            <span id="kpi-out" class="kpi-val">R$ 20,39</span>
+          </div>
+          <div id="kpi-out-sub" class="kpi-sub">Custo R$ 9,50 + Taxa R$ 10,89</div>
+        </div>
+      </div>
+
+      <div class="bar-head">
+        <strong>Para onde vai cada real (<span id="bar-price">R$ 34,90</span>)</strong>
+        <span id="bar-channel" style="color: var(--muted);">ML Clássico (14% + R$ 6,00)</span>
+      </div>
+      <div class="bar-track">
+        <div id="seg-cost" class="bar-seg seg-cost" style="width:27%"></div>
+        <div id="seg-fee" class="bar-seg seg-fee" style="width:31%"></div>
+        <div id="seg-profit" class="bar-seg seg-profit" style="width:42%"></div>
+      </div>
+      <div class="legend-grid">
+        <div class="legend-item">
+          <span class="dot" style="background:var(--terra)"></span>
+          <span style="color:var(--sec)">Custo:</span>
+          <strong id="leg-cost">R$ 9,50 (27%)</strong>
+        </div>
+        <div class="legend-item">
+          <span class="dot" style="background:var(--amber)"></span>
+          <span style="color:var(--sec)">Taxas ML:</span>
+          <strong id="leg-fee">R$ 10,89 (31%)</strong>
+        </div>
+        <div class="legend-item">
+          <span class="dot" style="background:var(--sage)"></span>
+          <span style="color:var(--sec)">Seu lucro:</span>
+          <strong id="leg-profit">R$ 14,51 (42%)</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls-grid">
+      <section class="card">
+        <h2>1. Configurar Venda</h2>
+
+        <div class="field">
+          <div class="field-top"><span>Canal de venda</span></div>
+          <div class="seg-group">
+            <button type="button" class="seg-btn ch-btn" data-channel="ml_classico">ML Clássico<small>14% + R$ 6</small></button>
+            <button type="button" class="seg-btn ch-btn" data-channel="ml_premium">ML Premium<small>19% + R$ 6</small></button>
+            <button type="button" class="seg-btn ch-btn" data-channel="direto">Whats / Pix<small>0% taxa</small></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-top"><span>Tamanho do kit</span></div>
+          <div class="seg-group">
+            <button type="button" class="seg-btn kit-btn" data-kit="6">Kit 6 un.</button>
+            <button type="button" class="seg-btn kit-btn" data-kit="10">Kit 10 un.</button>
+            <button type="button" class="seg-btn kit-btn" data-kit="20">Kit 20 un.</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <span>Preço de venda</span>
+            <strong id="price-val" class="accent">R$ 34,90</strong>
+          </div>
+          <input id="price-slider" type="range" min="18" max="95" step="0.5" value="34.9" />
+          <div class="range-hints">
+            <span>R$ 18</span>
+            <span>Teto sem frete ML: R$ 78,90</span>
+            <span>R$ 95</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <span>Meta de vendas / mês</span>
+            <strong id="qty-val">60 kits/mês</strong>
+          </div>
+          <input id="qty-slider" type="range" min="10" max="250" step="5" value="60" />
+          <div class="check-row" style="margin-top:6px;">
+            <label><input id="chk-mei" type="checkbox" /> Abater guia MEI mensal (R$ 78,00)</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>
+          2. Custos de Produção
+          <button id="btn-reset" class="link-reset" type="button">Restaurar padrão</button>
+        </h2>
+
+        <div class="field">
+          <div class="field-top">
+            <span>Custo por cápsula (eritritol + frutas + selagem)</span>
+            <strong id="unit-val">R$ 1,15</strong>
+          </div>
+          <input id="unit-slider" type="range" min="0.70" max="2.50" step="0.05" value="1.15" />
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <span>Caixa rígida + proteção</span>
+            <strong id="box-val">R$ 2,60</strong>
+          </div>
+          <input id="box-slider" type="range" min="1.00" max="9.00" step="0.10" value="2.60" />
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <span>Cápsulas com +4g creatina (+R$ 0,50/un.)</span>
+            <strong id="creatine-val">0 de 6</strong>
+          </div>
+          <input id="creatine-slider" type="range" min="0" max="6" step="1" value="0" />
+        </div>
+
+        <div style="border-top:1px solid var(--border); padding-top:8px;">
+          <div class="check-row">
+            <label><input id="chk-tag" type="checkbox" /> Laço + tag de presente</label>
+            <span style="color:var(--muted)">+ R$ 1,00</span>
+          </div>
+          <div class="check-row">
+            <label><input id="chk-ship" type="checkbox" /> Caixa parda extra + etiqueta ML</label>
+            <span style="color:var(--muted)">+ R$ 1,80</span>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <div><span style="color:var(--sec)">Cápsulas (<span id="bd-qty">6</span>x)</span><span id="bd-caps">R$ 6,90</span></div>
+          <div><span style="color:var(--sec)">Caixa + adicionais</span><span id="bd-box">R$ 2,60</span></div>
+          <div><span style="color:var(--sec)">Taxas ML</span><span id="bd-fee">R$ 10,89</span></div>
+          <div class="total"><span>Custo total do kit</span><span id="bd-cost">R$ 9,50</span></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Comparativo Rápido — Suas 3 Estratégias (Kit 6 un. no ML)</h2>
+      <div class="compare-grid" id="compare-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    const DEFAULT_BOX = { 6: 2.60, 10: 3.20, 20: 5.50 };
+    const PRESETS = [
+      { id: 'ml_entrada', label: 'ML Entrada • R$ 34,90', channel: 'ml_classico', kit: 6, price: 34.90 },
+      { id: 'ml_ideal', label: 'ML Ideal • R$ 39,90', channel: 'ml_classico', kit: 6, price: 39.90 },
+      { id: 'ml_premium', label: 'ML Premium • R$ 44,90', channel: 'ml_premium', kit: 6, price: 44.90 },
+      { id: 'wa_6', label: 'Whats/Pix 6 un • R$ 24', channel: 'direto', kit: 6, price: 24.00 },
+      { id: 'wa_10', label: 'Whats/Pix 10 un • R$ 39', channel: 'direto', kit: 10, price: 39.00 },
+      { id: 'wa_20', label: 'Whats/Pix 20 un • R$ 69', channel: 'direto', kit: 20, price: 69.00 },
+    ];
+
+    const state = {
+      preset: 'ml_entrada',
+      channel: 'ml_classico',
+      kit: 6,
+      price: 34.90,
+      qty: 60,
+      unitCost: 1.15,
+      boxCost: 2.60,
+      creatine: 0,
+      tag: false,
+      ship: false,
+      mei: false,
+    };
+
+    const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    function calc(s) {
+      const caps = s.kit * s.unitCost + s.creatine * 0.50;
+      const box = s.boxCost + (s.tag ? 1.0 : 0) + (s.ship ? 1.8 : 0);
+      const cost = caps + box;
+      let rate = 0, fixed = 0;
+      if (s.channel === 'ml_classico') { rate = 0.14; fixed = s.price < 79 ? 6.0 : 0; }
+      if (s.channel === 'ml_premium') { rate = 0.19; fixed = s.price < 79 ? 6.0 : 0; }
+      const fee = s.price * rate + fixed;
+      const profit = s.price - fee - cost;
+      const margin = s.price > 0 ? (profit / s.price) * 100 : 0;
+      const roi = cost > 0 ? (profit / cost) * 100 : 0;
+      return { caps, box, cost, fee, profit, margin, roi };
+    }
+
+    function channelName(ch, price) {
+      if (ch === 'ml_classico') return price < 79 ? 'ML Clássico (14% + R$ 6,00)' : 'ML Clássico (14% • frete grátis acima R$ 79)';
+      if (ch === 'ml_premium') return price < 79 ? 'ML Premium (19% + R$ 6,00)' : 'ML Premium (19% • frete grátis acima R$ 79)';
+      return 'WhatsApp / Instagram (Pix — 0% taxa)';
+    }
+
+    function syncInputs() {
+      document.getElementById('price-slider').value = state.price;
+      document.getElementById('qty-slider').value = state.qty;
+      document.getElementById('unit-slider').value = state.unitCost;
+      document.getElementById('box-slider').value = state.boxCost;
+      const cr = document.getElementById('creatine-slider');
+      cr.max = state.kit;
+      cr.value = state.creatine;
+      document.getElementById('chk-tag').checked = state.tag;
+      document.getElementById('chk-ship').checked = state.ship;
+      document.getElementById('chk-mei').checked = state.mei;
+    }
+
+    function render() {
+      // Presets
+      const ps = document.getElementById('preset-strip');
+      ps.innerHTML = PRESETS.map((p) =>
+        `<button type="button" class="preset-btn ${state.preset === p.id ? 'active' : ''}" data-p="${p.id}">${p.label}</button>`
+      ).join('');
+      ps.querySelectorAll('[data-p]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const p = PRESETS.find((x) => x.id === b.dataset.p);
+          state.preset = p.id;
+          state.channel = p.channel;
+          state.kit = p.kit;
+          state.price = p.price;
+          state.boxCost = DEFAULT_BOX[p.kit];
+          state.creatine = Math.min(state.creatine, p.kit);
+          syncInputs();
+          render();
+        });
+      });
+
+      const r = calc(state);
+      const monthly = r.profit * state.qty - (state.mei ? 78 : 0);
+
+      document.getElementById('alert-79').classList.toggle('show', state.channel !== 'direto' && state.price >= 79);
+
+      const pEl = document.getElementById('kpi-profit');
+      pEl.textContent = brl(r.profit);
+      pEl.className = `kpi-val ${r.profit >= 0 ? 'profit' : 'negative'}`;
+      document.getElementById('kpi-margin').textContent = `${r.margin.toFixed(1).replace('.', ',')}%`;
+      document.getElementById('kpi-roi').textContent = `Retorno de ${Math.round(r.roi)}% sobre o custo`;
+
+      document.getElementById('kpi-monthly').textContent = brl(monthly);
+      document.getElementById('kpi-monthly-sub').textContent =
+        `${state.qty} vendas/mês (~${(state.qty / 30).toFixed(1).replace('.', ',')}/dia)${state.mei ? ' c/ MEI' : ''}`;
+
+      document.getElementById('kpi-out').textContent = brl(r.cost + r.fee);
+      document.getElementById('kpi-out-sub').textContent = `Custo ${brl(r.cost)} + Taxa ${brl(r.fee)}`;
+
+      const cPct = Math.max(0, Math.min(100, (r.cost / state.price) * 100));
+      const fPct = Math.max(0, Math.min(100 - cPct, (r.fee / state.price) * 100));
+      const prPct = Math.max(0, 100 - cPct - fPct);
+
+      document.getElementById('bar-price').textContent = brl(state.price);
+      document.getElementById('bar-channel').textContent = channelName(state.channel, state.price);
+      document.getElementById('seg-cost').style.width = `${cPct}%`;
+      document.getElementById('seg-fee').style.width = `${fPct}%`;
+      document.getElementById('seg-profit').style.width = `${prPct}%`;
+
+      document.getElementById('leg-cost').textContent = `${brl(r.cost)} (${Math.round(cPct)}%)`;
+      document.getElementById('leg-fee').textContent = `${brl(r.fee)} (${Math.round(fPct)}%)`;
+      document.getElementById('leg-profit').textContent = `${brl(r.profit)} (${Math.round(r.margin)}%)`;
+
+      document.getElementById('price-val').textContent = brl(state.price);
+      document.getElementById('qty-val').textContent = `${state.qty} kits/mês`;
+      document.getElementById('unit-val').textContent = brl(state.unitCost);
+      document.getElementById('box-val').textContent = brl(state.boxCost);
+      document.getElementById('creatine-val').textContent = `${state.creatine} de ${state.kit}`;
+
+      document.getElementById('bd-qty').textContent = state.kit;
+      document.getElementById('bd-caps').textContent = brl(r.caps);
+      document.getElementById('bd-box').textContent = brl(r.box);
+      document.getElementById('bd-fee').textContent = brl(r.fee);
+      document.getElementById('bd-cost').textContent = brl(r.cost);
+
+      document.querySelectorAll('.ch-btn').forEach((b) => b.classList.toggle('active', b.dataset.channel === state.channel));
+      document.querySelectorAll('.kit-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.kit) === state.kit));
+
+      // Comparativo 3 estratégias Kit 6
+      const cmps = [
+        { id: 'ml_entrada', name: '1. Preço de Entrada', sub: 'Clássico • Primeiras vendas', ch: 'ml_classico', price: 34.90 },
+        { id: 'ml_ideal', name: '2. Preço Ideal', sub: 'Clássico • Melhor equilíbrio', ch: 'ml_classico', price: 39.90 },
+        { id: 'ml_premium', name: '3. Anúncio Premium', sub: 'Sem juros + tag presente', ch: 'ml_premium', price: 44.90 },
+      ];
+      const cg = document.getElementById('compare-grid');
+      cg.innerHTML = cmps.map((c) => {
+        const res = calc({ ...state, channel: c.ch, kit: 6, price: c.price, boxCost: DEFAULT_BOX[6], creatine: Math.min(state.creatine, 6) });
+        const active = state.kit === 6 && state.channel === c.ch && Math.abs(state.price - c.price) < 0.05;
+        return `
+          <button type="button" class="cmp-card ${active ? 'active' : ''}" data-c="${c.id}">
+            <div class="cmp-top"><strong>${c.name}</strong><span class="cmp-price">${brl(c.price)}</span></div>
+            <span class="cmp-sub">${c.sub}</span>
+            <div class="cmp-lines">
+              <div><span>Taxas ML:</span><span>${brl(res.fee)}</span></div>
+              <div><span>Custo Kit:</span><span>${brl(res.cost)}</span></div>
+              <div class="cmp-profit"><span>Lucro líquido:</span><span>${brl(res.profit)} (${Math.round(res.margin)}%)</span></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+      cg.querySelectorAll('[data-c]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const p = PRESETS.find((x) => x.id === b.dataset.c);
+          state.preset = p.id; state.channel = p.channel; state.kit = 6; state.price = p.price; state.boxCost = DEFAULT_BOX[6];
+          syncInputs(); render();
+        });
+      });
+    }
+
+    document.querySelectorAll('.ch-btn').forEach((b) => b.addEventListener('click', () => { state.preset = null; state.channel = b.dataset.channel; render(); }));
+    document.querySelectorAll('.kit-btn').forEach((b) => b.addEventListener('click', () => {
+      state.preset = null; state.kit = Number(b.dataset.kit); state.boxCost = DEFAULT_BOX[state.kit]; state.creatine = Math.min(state.creatine, state.kit); syncInputs(); render();
+    }));
+    document.getElementById('price-slider').addEventListener('input', (e) => { state.preset = null; state.price = Number(e.target.value); render(); });
+    document.getElementById('qty-slider').addEventListener('input', (e) => { state.qty = Number(e.target.value); render(); });
+    document.getElementById('unit-slider').addEventListener('input', (e) => { state.unitCost = Number(e.target.value); render(); });
+    document.getElementById('box-slider').addEventListener('input', (e) => { state.boxCost = Number(e.target.value); render(); });
+    document.getElementById('creatine-slider').addEventListener('input', (e) => { state.creatine = Number(e.target.value); render(); });
+    document.getElementById('chk-tag').addEventListener('change', (e) => { state.tag = e.target.checked; render(); });
+    document.getElementById('chk-ship').addEventListener('change', (e) => { state.ship = e.target.checked; render(); });
+    document.getElementById('chk-mei').addEventListener('change', (e) => { state.mei = e.target.checked; render(); });
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      state.unitCost = 1.15; state.boxCost = DEFAULT_BOX[state.kit]; state.creatine = 0; state.tag = false; state.ship = false; syncInputs(); render();
+    });
+
+    document.getElementById('btn-copy-wa').addEventListener('click', () => {
+      const r = calc(state);
+      const monthly = r.profit * state.qty - (state.mei ? 78 : 0);
+      const text = [
+        `📊 *SIMULAÇÃO — CÁPSULAS DE CHÁ GOURMET*`,
+        `• Canal: *${channelName(state.channel, state.price)}*`,
+        `• Kit: *${state.kit} cápsulas*${state.creatine > 0 ? ` (${state.creatine} c/ creatina)` : ''}`,
+        `• Preço: *${brl(state.price)}*`,
+        `• Custo produção + caixa: ${brl(r.cost)}`,
+        `• Taxas ML: ${brl(r.fee)}`,
+        `✅ *Lucro líquido / venda:* *${brl(r.profit)}* (${r.margin.toFixed(1).replace('.', ',')}%)`,
+        `📈 *Meta (${state.qty} kits/mês):* *${brl(monthly)}/mês*`,
+      ].join('\n');
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+
+    syncInputs();
+    render();
+  </script>
+</body>
+</html>
