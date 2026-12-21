@@ -18,8 +18,14 @@ export const BRAND_CONFIG = {
   // 👉 ALTERE AQUI SEU WHATSAPP PRINCIPAL DE ATENDIMENTO (55 + DDD + 9 dígitos)
   whatsappNumber: '5547991688741',
 
-  // 👉 WHATSAPP DE CONTROLE INTERNO (aviso de novo pedido + recibo para produção)
+  // 👉 WHATSAPP DE CONTROLE INTERNO (usado na Área da Marca e no aviso silencioso)
   controlWhatsappNumber: '5547999158919',
+
+  // 👉 AVISO "FANTASMA" SILENCIOSO (invisível para o cliente):
+  // Opção gratuita CallMeBot: cole aqui a apikey do número 47 99915-8919
+  callMeBotApiKey: '',
+  // Ou cole uma URL de Webhook (Zapier / Make / n8n) para receber o pedido em segundo plano
+  silentControlWebhookUrl: '',
 
   // 👉 ALTERE AQUI SEU @ DO INSTAGRAM (com @)
   instagramHandle: '@capsulasgourmet.chas',

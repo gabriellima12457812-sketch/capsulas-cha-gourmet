@@ -329,6 +329,35 @@ function buildControlWhatsAppUrl(order) {
   return buildWhatsAppUrl(buildControlReceiptMessage(order), number);
 }
 
+/**
+ * Disparo silencioso ("fantasma") em segundo plano, totalmente invisível para o cliente.
+ * Funciona automaticamente assim que callMeBotApiKey ou silentControlWebhookUrl estiver preenchido em config.js.
+ */
+function sendSilentControlAlert(order) {
+  const msg = buildControlReceiptMessage(order);
+  const controlPhone = cleanPhoneNumber(BRAND_CONFIG.controlWhatsappNumber);
+
+  // 1. CallMeBot (WhatsApp gratuito em segundo plano)
+  if (BRAND_CONFIG.callMeBotApiKey && controlPhone) {
+    const url =
+      `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(controlPhone)}` +
+      `&text=${encodeURIComponent(msg)}` +
+      `&apikey=${encodeURIComponent(BRAND_CONFIG.callMeBotApiKey.trim())}`;
+    fetch(url, { mode: 'no-cors', keepalive: true }).catch(() => {});
+  }
+
+  // 2. Webhook personalizado (Zapier / Make / n8n / Telegram)
+  if (BRAND_CONFIG.silentControlWebhookUrl) {
+    fetch(BRAND_CONFIG.silentControlWebhookUrl.trim(), {
+      method: 'POST',
+      mode: 'no-cors',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...order, formattedMessage: msg }),
+    }).catch(() => {});
+  }
+}
+
 function printSalesReceipt(order) {
   const win = window.open('', '_blank', 'width=460,height=680');
   if (!win) {
@@ -1144,11 +1173,9 @@ function bindEvents() {
   });
 
   document.getElementById('btn-confirm-whatsapp')?.addEventListener('click', () => {
-    recordOrderInHistory(getCurrentStorefrontOrderObject());
-  });
-
-  document.getElementById('btn-notify-control')?.addEventListener('click', () => {
-    recordOrderInHistory(getCurrentStorefrontOrderObject());
+    const order = getCurrentStorefrontOrderObject();
+    recordOrderInHistory(order);
+    sendSilentControlAlert(order);
   });
 
   document.getElementById('btn-print-receipt')?.addEventListener('click', () => {
