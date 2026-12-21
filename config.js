@@ -17,12 +17,12 @@ export const BRAND_CONFIG = {
 
   // 👉 ALTERE AQUI SEU WHATSAPP (somente números: 55 + DDD + 9 dígitos)
   // Exemplo: '5511999999999'
-  whatsappNumber: '5511999999999',
+  whatsappNumber: '5547999158919',
 
   // 👉 ALTERE AQUI SEU @ DO INSTAGRAM (com @)
-  instagramHandle: '@suamarca',
+  instagramHandle: '@capsulasgourmet.chas',
   // Link completo do Instagram (gerado automaticamente abaixo se preferir)
-  instagramUrl: 'https://instagram.com/suamarca',
+  instagramUrl: 'https://instagram.com/capsulasgourmet.chas',
 
   // Cidade/região opcional exibida no rodapé
   locationNote: 'Produção artesanal sob encomenda • Envio para todo o Brasil',
