@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4 Anúncios Prontos Mercado Livre — Chás, Cafés, Misto &amp; Presente</title>
+  <meta name="theme-color" content="#FAF6F0" />
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #fffdf9;
+      --linen: #f2ebe1;
+      --ink: #2a201b;
+      --muted: #65564d;
+      --rose: #a53d55;
+      --rose-soft: #f7e9ed;
+      --espresso: #4e3426;
+      --sage: #3f6b51;
+      --sage-soft: #e7f0e9;
+      --border: rgba(42, 32, 27, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 24px 16px 64px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-family: Georgia, serif;
+      font-size: clamp(1.8rem, 5vw, 2.55rem);
+      line-height: 1.1;
+    }
+    .lead { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 64ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13.5px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--rose); color: #fff; }
+    .btn-primary:hover { background: #892e43; }
+    .btn-quiet { background: var(--surface); color: var(--ink); border-color: var(--border); }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .tab {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tab.active {
+      border-color: var(--rose);
+      background: #fffaf8;
+      box-shadow: 0 10px 24px -14px rgba(165, 61, 85, 0.35);
+    }
+    .tab-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rose); }
+    .tab-title { font-size: 15px; font-weight: 800; color: var(--ink); }
+    .tab-sub { font-size: 12.5px; color: var(--muted); }
+    .tab-price {
+      align-self: flex-start;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .panel-info {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 840px) {
+      .panel-info { grid-template-columns: 1fr 1.35fr; }
+    }
+    .block h3 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+    }
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+    }
+    .specs-list {
+      margin: 0 0 12px;
+      padding: 12px 14px;
+      list-style: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13px;
+      display: grid;
+      gap: 6px;
+    }
+    .specs-list li { display: flex; justify-content: space-between; gap: 10px; }
+    .specs-list span { color: var(--muted); }
+    .copy-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn.copied { background: var(--sage); color: #fff; border-color: var(--sage); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .step { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rose); }
+    .card-body h4 { margin: 0; font-size: 14.5px; }
+    .card-body p { margin: 0 0 8px; font-size: 12.5px; color: var(--muted); }
+    .dl-btn {
+      margin-top: auto;
+      display: inline-flex;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--linen);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .dl-btn:hover { background: var(--rose); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top">
+      <div>
+        <p class="eyebrow">Mercado Livre • 1200×1200 px (Fotos Reais + Infográficos)</p>
+        <h1>4 Anúncios Prontos: Chás, Cafés, Misto &amp; Presente</h1>
+        <p class="lead">
+          Cada anúncio traz a Foto 1 em fundo branco puro (<code>#FFFFFF</code> sem texto), arte de Resumo &amp; Detalhes, passo a passo de uso, conservação, Título SEO (≤ 60 caracteres), Ficha Técnica e Descrição completa para colar no Mercado Livre.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="4-anuncios-ml-chas-cafes-misto.zip" download>
+          Baixar ZIP Completo (4 Anúncios)
+        </a>
+        <a class="btn btn-quiet" href="../simulador.html">Simulador de Lucro</a>
+        <a class="btn btn-quiet" href="../index.html">Vitrine</a>
+      </div>
+    </header>
+
+    <div class="tabs" id="tabs"></div>
+    <section class="panel-info" id="panel-info"></section>
+    <section class="grid" id="grid"></section>
+  </div>
+
+  <script>
+    const ADS = [
+      {
+        id: 'chas',
+        kicker: 'Anúncio 1 • Chás Gourmet',
+        title: 'Kit 6 Cápsulas de Chá Gourmet',
+        sub: '0% Açúcar • Eritritol Puro • Quente ou Gelado 30s',
+        priceBadge: 'Sugestão: R$ 34,90 (Entrada) ou R$ 39,90 (Ideal)',
+        seoTitle: 'Kit 6 Cápsulas Chá Gourmet Artesanal Zero Açúcar Low Carb',
+        specs: [
+          ['Conteúdo', '6 cápsulas artesanais seladas individualmente'],
+          ['Adoçante', 'Eritritol puro (100% sem açúcar / Low Carb)'],
+          ['Preparo', 'Quente (200 ml) ou Gelado em 30s (micro-ondas + gelo)'],
+          ['Formatos', 'Rosas, Flores, Borboletas, Corações ou Cilíndrico'],
+          ['Validade', '60 a 90 dias (local seco 15–25 °C — nunca refrigerar)'],
+        ],
+        desc: `KIT 6 CÁPSULAS ARTESANAIS DE CHÁ GOURMET — 100% SEM AÇÚCAR\n\nFeitas à mão com base cristalina de eritritol puro, frutas liofilizadas e ervas selecionadas visíveis dentro de cada cápsula. Já vêm adoçadas naturalmente na medida certa!\n\nCOMO PREPARAR:\n• GELADO EM 30 SEGUNDOS (Destaque): 1 cápsula + 50 ml de água → 30s no micro-ondas → despeje na coqueteleira com bastante gelo + 150 ml de água gelada e agite!\n• QUENTE TRADICIONAL: 1 cápsula + 200 ml de água quente → mexa suavemente e aguarde 8 a 10 min de infusão.\n\nSABORES DISPONÍVEIS:\n• Hibisco Cítrico (hibisco, laranja e maçã)\n• Morango do Jardim (morango, maçã e hibisco)\n• Abacaxi Refrescante (abacaxi, hortelã e capim-limão)\n• Gengibre com Limão (gengibre, limão e capim-limão)\n• Camomila com Maçã (camomila e maçã liofilizada)\n• Erva-doce com Laranja (funcho, laranja e maçã)\n• Chá Verde + Limão + Creatina (Linha Fitness — opção +4g creatina/un.)\n\nENVIO & CONSERVAÇÃO:\n• Produção fresca sob encomenda com selagem térmica individual e caixa rígida.\n• Validade: 60 a 90 dias em local seco (15–25 °C). NUNCA guarde na geladeira.`,
+        images: [
+          { step: 'Foto 1 • Capa Oficial ML (#FFFFFF)', title: 'Kit 6 Chás — Fundo Branco Puro', desc: 'Sem texto e sem selos, 100% dentro das regras do ML.', file: 'imagens/01A_capa_kit6_classico_branco.jpg' },
+          { step: 'Foto 2 • Resumo & Detalhes', title: 'Detalhes do Kit 6 Chás Gourmet', desc: 'Resumo visual dos diferenciais, preparo e selagem.', file: 'imagens/A1_02_resumo_detalhes_chas.jpg' },
+          { step: 'Foto 3 • Modo de Uso (Gelado)', title: 'Como Preparar Gelado em 30s', desc: 'Passo a passo na coqueteleira com gelo.', file: 'imagens/03_como_usar_gelado_30s.jpg' },
+          { step: 'Foto 4 • Modo de Uso (Quente)', title: 'Como Preparar Quente na Xícara', desc: 'Passo a passo com 200 ml de água quente.', file: 'imagens/04_como_usar_quente.jpg' },
+          { step: 'Foto 5 • Sabores & Formatos', title: '7 Sabores + 5 Formatos Artesanais', desc: 'Cardápio completo + foto macro dos 5 formatos.', file: 'imagens/06_sabores_e_formatos.jpg' },
+          { step: 'Foto 6 • Conservação', title: 'Validade, Selagem e Aviso Geladeira', desc: 'Evita dúvidas e reclamações no pós-venda.', file: 'imagens/07_cuidados_validade_envio.jpg' },
+        ],
+      },
+      {
+        id: 'cafes',
+        kicker: 'Anúncio 2 • Linha Fitness (Cafés)',
+        title: 'Kit 6 Cubos Café Pré-Treino + Creatina',
+        sub: '+4g Creatina Pura/un. • 0% Açúcar • Gelado 30s',
+        priceBadge: 'Sugestão: R$ 39,90 (Clássico) ou R$ 44,90 (Premium)',
+        seoTitle: 'Kit 6 Cubos Café Pré Treino + Creatina 4g Zero Açúcar Gym',
+        specs: [
+          ['Conteúdo', '6 cubos artesanais de café gourmet + pré-treino + creatina'],
+          ['Creatina', '+4g de creatina pura por cubinho'],
+          ['Adoçante', 'Eritritol puro (0% açúcar — ideal para dieta e treino)'],
+          ['Preparo Gelado', '50 ml água → 30s micro-ondas → coqueteleira com gelo'],
+          ['Selagem', 'Individual térmica — leve na mochila da academia sem vazar'],
+        ],
+        desc: `KIT 6 CUBOS ARTESANAIS DE CAFÉ PRÉ-TREINO + CREATINA (+4g/UN.) — 100% SEM AÇÚCAR\n\nPraticidade real para quem treina cedo! Cada cubinho já vem dosado com café gourmet, pré-treino e +4g de creatina pura em base de eritritol 100% sem açúcar.\n\nCOMO PREPARAR ANTES DO TREINO (30 SEGUNDOS):\n1. Coloque 1 cubinho em um copo com 50 ml de água.\n2. Leve 30 segundos ao micro-ondas para dissolver.\n3. Despeje na coqueteleira com bastante gelo e 150 ml de água gelada, agite e pronto!\n• Também pode ser tomado QUENTE com 150 a 200 ml de água ou leite quente.\n\nDIFERENCIAIS:\n• +4g de creatina pura por unidade (sem precisar ficar medindo scoop)\n• 100% Sem Açúcar (eritritol puro — índice glicêmico zero)\n• Selagem térmica individual: cabe no bolso ou na mochila da academia\n• Caixa rígida protetora + produção fresca sob encomenda\n\nCONSERVAÇÃO:\n• Validade de 60 a 90 dias em local seco e fresco (15–25 °C). NUNCA guarde na geladeira.`,
+        images: [
+          { step: 'Foto 1 • Capa Oficial ML (#FFFFFF)', title: 'Kit 6 Cubos Café — Fundo Branco', desc: 'Packshot limpo em fundo branco puro para capa do ML.', file: 'imagens/A2_01_capa_cafes_branco.jpg' },
+          { step: 'Foto 2 • Resumo & Detalhes', title: 'Detalhes Café Pré-Treino + Creatina', desc: 'Mostra +4g creatina/un., preparo 30s e 0% açúcar.', file: 'imagens/A2_02_resumo_detalhes_cafes.jpg' },
+          { step: 'Foto 3 • Modo de Uso (Gelado)', title: 'Café Gelado na Coqueteleira em 30s', desc: 'Passo a passo visual com coqueteleira e gelo.', file: 'imagens/A2_03_como_preparar_cafe_gelado_30s.jpg' },
+          { step: 'Foto 4 • Diferenciais', title: '100% Sem Açúcar & Base Eritritol', desc: 'Explica os benefícios do eritritol puro e Linha Fitness.', file: 'imagens/05_zero_acucar_beneficios.jpg' },
+          { step: 'Foto 5 • Conservação', title: 'Selagem, Validade e Aviso Geladeira', desc: 'Cuidados para manter brilho e conservação.', file: 'imagens/07_cuidados_validade_envio.jpg' },
+        ],
+      },
+      {
+        id: 'misto',
+        kicker: 'Anúncio 3 • Kit Misto (Casal / Rotina)',
+        title: 'Kit Misto: 3 Chás Gourmet + 3 Cafés Fitness',
+        sub: '3 Chás Artesanais + 3 Cafés Pré-Treino c/ Creatina',
+        priceBadge: 'Sugestão: R$ 39,90 (Ideal) ou R$ 44,90 (Premium)',
+        seoTitle: 'Kit Misto 6 Un 3 Chás Gourmet + 3 Cafés Creatina Zero Açúcar',
+        specs: [
+          ['Conteúdo', '3 Cápsulas de Chá Gourmet + 3 Cubos Café Pré-Treino c/ Creatina'],
+          ['Indicação', 'Perfeito para casal (ele café / ela chá) ou rotina manhã e noite'],
+          ['Adoçante', '100% Sem Açúcar (base de eritritol puro — Low Carb)'],
+          ['Preparo', 'Quente na xícara ou Gelado em 30s na coqueteleira com gelo'],
+          ['Embalagem', 'Caixa rígida protetora + selagem térmica individual'],
+        ],
+        desc: `KIT MISTO CASAL & ROTINA — 3 CHÁS GOURMET + 3 CAFÉS PRÉ-TREINO COM CREATINA (6 UNIDADES)\n\nO melhor dos dois mundos em uma única caixa rígida! Ideal para casais (café pré-treino para a academia + chá gourmet com creatina para a rotina) ou para você tomar café de manhã e chá aromático à tarde/noite.\n\nO QUE VEM NA CAIXA (6 UNIDADES SELADAS):\n• 3 Cubos de Café Gourmet Pré-Treino + 4g de Creatina (0% açúcar)\n• 3 Cápsulas Artesanais de Chá Gourmet com frutas liofilizadas e ervas reais (opção com +4g de creatina)\n\nPREPARE EM 30 SEGUNDOS (GELADO) OU QUENTE:\n• GELADO NA COQUETELEIRA: 1 unidade + 50 ml de água → 30s no micro-ondas → despeje na coqueteleira com gelo e água gelada!\n• QUENTE: 1 unidade + 200 ml de água quente → mexa e aproveite.\n\nCONSERVAÇÃO:\n• 100% Sem Açúcar (eritritol puro). Validade de 60 a 90 dias em local seco (15–25 °C). NUNCA guarde na geladeira.`,
+        images: [
+          { step: 'Foto 1 • Capa Oficial ML (#FFFFFF)', title: 'Kit Misto 3+3 — Fundo Branco Puro', desc: 'Mostra claramente os 3 chás florais + 3 cubos de café.', file: 'imagens/A3_01_capa_misto_branco.jpg' },
+          { step: 'Foto 2 • Resumo & Detalhes', title: 'O Que Vem no Kit Misto (3 Chás + 3 Cafés)', desc: 'Resumo perfeito para casal e rotina manhã/noite.', file: 'imagens/A3_02_resumo_detalhes_misto.jpg' },
+          { step: 'Foto 3 • Preparo Café Gelado', title: 'Café Pré-Treino Gelado em 30s', desc: 'Como fazer o cubo de café na coqueteleira.', file: 'imagens/A2_03_como_preparar_cafe_gelado_30s.jpg' },
+          { step: 'Foto 4 • Preparo Chá Gelado', title: 'Chá Gourmet Gelado em 30s', desc: 'Como fazer a cápsula de chá na coqueteleira.', file: 'imagens/03_como_usar_gelado_30s.jpg' },
+          { step: 'Foto 5 • Preparo Quente', title: 'Chá Quente Aromático (200 ml)', desc: 'Passo a passo do ritual quente.', file: 'imagens/04_como_usar_quente.jpg' },
+          { step: 'Foto 6 • Sabores & Formatos', title: 'Sabores e Formatos dos Chás', desc: 'Cardápio completo para escolher no chat pós-compra.', file: 'imagens/06_sabores_e_formatos.jpg' },
+          { step: 'Foto 7 • Conservação', title: 'Validade, Selagem e Cuidados', desc: 'Regra de ouro: manter seco 15–25 °C, nunca na geladeira.', file: 'imagens/07_cuidados_validade_envio.jpg' },
+        ],
+      },
+      {
+        id: 'presente',
+        kicker: 'Anúncio 4 • Edição Presente Premium',
+        title: 'Kit Presente 6 un. (Caixa + Laço + Tag)',
+        sub: 'Anúncio Premium Sem Juros • Pronto para Presentear',
+        priceBadge: 'Sugestão: R$ 44,90 (Premium • Lucro ~R$ 20,87)',
+        seoTitle: 'Kit Presente 6 Cápsulas Chá Gourmet Zero Açúcar Caixa + Tag',
+        specs: [
+          ['Tipo de Anúncio', 'Mercado Livre Premium (Parcelamento sem juros)'],
+          ['Embalagem', 'Caixa rígida presenteável + laço de cetim + tag para dedicatória'],
+          ['Conteúdo', '6 cápsulas artesanais (Chás Gourmet ou Mix Misto com Café)'],
+          ['Diferencial', '100% Sem Açúcar (base de eritritol puro) — presente saudável'],
+          ['Validade', '60 a 90 dias • Selagem térmica individual contra umidade'],
+        ],
+        desc: `EDIÇÃO PRESENTE — CAIXA RÍGIDA COM LAÇO, TAG E 6 CÁPSULAS GOURMET (100% SEM AÇÚCAR)\n\nO presente mais criativo, bonito e saudável! Já chega pronto para entregar, em caixa rígida estruturada com laço de cetim e tag presenteável para escrever sua dedicatória.\n\nO QUE VEM NESTA EDIÇÃO PRESENTE:\n• 6 cápsulas artesanais de Chá Gourmet (ou opção Kit Misto com 3 Chás + 3 Cafés — informe no chat após a compra!)\n• Caixa rígida presenteável + laço + tag de presente inclusa\n• Selagem térmica individual contra umidade\n• Parcelamento sem juros no Anúncio Premium\n\nMODO DE PREPARO (QUENTE OU GELADO EM 30s):\n• GELADO: 1 cápsula + 50 ml de água → 30s no micro-ondas → coqueteleira com gelo e água gelada.\n• QUENTE: 1 cápsula + 200 ml de água quente → mexa e aguarde 8–10 min de infusão.\n\nCUIDADOS:\n• 100% Sem Açúcar (base de eritritol puro). Conservar em local seco (15–25 °C). Nunca refrigerar.`,
+        images: [
+          { step: 'Foto 1 • Capa Oficial ML (#FFFFFF)', title: 'Kit Presente com Laço & Tag', desc: 'Fundo branco puro destacando o acabamento de presente.', file: 'imagens/01B_capa_kit6_premium_presente_branco.jpg' },
+          { step: 'Foto 2 • Resumo & Detalhes', title: 'Diferenciais Edição Presente', desc: 'Resumo claro da caixa rígida, laço, tag e sem juros.', file: 'imagens/A4_02_resumo_detalhes_presente.jpg' },
+          { step: 'Foto 3 • Oferta R$ 44,90', title: 'Destaque Premium R$ 44,90 Sem Juros', desc: 'Card de oferta com preço e selo Tag Presente Inclusa.', file: 'imagens/02C_oferta_premium_44_90.jpg' },
+          { step: 'Foto 4 • Modo de Uso (Gelado)', title: 'Como Preparar Gelado em 30s', desc: 'Passo a passo prático na coqueteleira.', file: 'imagens/03_como_usar_gelado_30s.jpg' },
+          { step: 'Foto 5 • Modo de Uso (Quente)', title: 'Como Preparar Quente na Xícara', desc: 'Ritual aromático com 200 ml de água quente.', file: 'imagens/04_como_usar_quente.jpg' },
+          { step: 'Foto 6 • Sabores & Formatos', title: '7 Sabores + 5 Formatos Artesanais', desc: 'Rosas, Flores, Borboletas, Corações e Cilíndrico.', file: 'imagens/06_sabores_e_formatos.jpg' },
+          { step: 'Foto 7 • Conservação', title: 'Selagem, Validade e Cuidados', desc: 'Informações claras para evitar armazenamento na geladeira.', file: 'imagens/07_cuidados_validade_envio.jpg' },
+        ],
+      },
+    ];
+
+    let active = 'chas';
+
+    function copy(text, btn) {
+      navigator.clipboard?.writeText(text);
+      const old = btn.textContent;
+      btn.textContent = 'Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = old; btn.classList.remove('copied'); }, 1500);
+    }
+
+    function render() {
+      const ad = ADS.find((a) => a.id === active);
+      const tabs = document.getElementById('tabs');
+      tabs.innerHTML = ADS.map((a) => `
+        <button type="button" class="tab ${a.id === active ? 'active' : ''}" data-ad="${a.id}">
+          <span class="tab-kicker">${a.kicker}</span>
+          <span class="tab-title">${a.title}</span>
+          <span class="tab-sub">${a.sub}</span>
+          <span class="tab-price">${a.priceBadge}</span>
+        </button>
+      `).join('');
+
+      tabs.querySelectorAll('[data-ad]').forEach((b) => {
+        b.addEventListener('click', () => { active = b.dataset.ad; render(); });
+      });
+
+      document.getElementById('panel-info').innerHTML = `
+        <div class="block">
+          <h3>Título SEO Mercado Livre (${ad.seoTitle.length}/60 caracteres)</h3>
+          <div class="box">${ad.seoTitle}</div>
+          <button type="button" class="copy-btn" id="copy-title">Copiar título</button>
+
+          <h3 style="margin-top:18px;">Ficha Técnica Sugerida</h3>
+          <ul class="specs-list">
+            ${ad.specs.map(([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`).join('')}
+          </ul>
+        </div>
+        <div class="block">
+          <h3>Descrição Pronta para Colar no Mercado Livre</h3>
+          <div class="box">${ad.desc}</div>
+          <button type="button" class="copy-btn" id="copy-desc">Copiar descrição completa</button>
+        </div>
+      `;
+
+      document.getElementById('copy-title').addEventListener('click', (e) => copy(ad.seoTitle, e.currentTarget));
+      document.getElementById('copy-desc').addEventListener('click', (e) => copy(ad.desc, e.currentTarget));
+
+      document.getElementById('grid').innerHTML = ad.images.map((img, i) => `
+        <article class="card">
+          <a href="${img.file}" target="_blank"><img src="${img.file}" alt="${img.title}" loading="lazy" /></a>
+          <div class="card-body">
+            <span class="step">${img.step}</span>
+            <h4>${img.title}</h4>
+            <p>${img.desc}</p>
+            <a class="dl-btn" href="${img.file}" download="0${i + 1}_${ad.id}.jpg">Baixar JPG (1200×1200)</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    render();
+  </script>
+</body>
+</html>
