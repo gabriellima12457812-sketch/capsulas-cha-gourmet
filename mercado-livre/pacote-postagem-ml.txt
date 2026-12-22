@@ -1,0 +1,195 @@
+# PACOTE COMPLETO DE PUBLICAÇÃO — 4 ANÚNCIOS MERCADO LIVRE
+# Marca: Cápsulas Artesanais de Chá Gourmet (@capsulasgourmet.chas)
+# Base URL das imagens: https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/
+
+ZIP_COMPLETO_4_ANUNCIOS:
+https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/4-anuncios-ml-chas-cafes-misto.zip
+
+PAGINA_VISUAL_4_ANUNCIOS:
+https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/4-anuncios.html
+
+JSON_ESTRUTURADO:
+https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/pacote-postagem-ml.json
+
+REGRAS GERAIS PARA TODOS OS 4 ANÚNCIOS:
+- Condição: Novo
+- Unidades por embalagem / kit: 6 unidades
+- Livre de açúcar: Sim (100% sem açúcar, base de eritritol puro)
+- Conservação: Temperatura ambiente (15 °C a 25 °C), local seco — NUNCA refrigerar
+- Validade: 60 a 90 dias (produção artesanal fresca sob encomenda)
+- Prazo de disponibilidade / fabricação sugerido: 2 dias úteis
+- Envio: Mercado Envios (produtos abaixo de R$ 79 = frete por conta do comprador)
+- IMPORTANTE: Nunca incluir link externo, WhatsApp ou @ do Instagram na descrição do Mercado Livre (política anti-contato externo do ML).
+
+====================================================================
+ANÚNCIO 1 — CHÁS GOURMET (KIT 6 UNIDADES)
+====================================================================
+- Título SEO (57 chars): Kit 6 Cápsulas Chá Gourmet Artesanal Zero Açúcar Low Carb
+- Categoria sugerida: Alimentos e Bebidas > Mercearia > Infusões > Chás
+- Tipo de anúncio: Clássico
+- Preço sugerido: R$ 34,90 (Preço de Entrada para ganhar primeiras vendas) OU R$ 39,90 (Preço Ideal)
+- Ficha Técnica:
+  * Formato de venda: Kit (6 unidades)
+  * Formato do chá: Cápsulas artesanais (Rosas, Flores, Borboletas, Corações ou Cilíndrico)
+  * Sabor: Sortido (7 sabores disponíveis)
+  * É livre de açúcar: Sim (base de eritritol puro)
+  * É livre de glúten: Sim
+  * Tipo de embalagem: Caixa rígida + selagem térmica individual
+
+- Imagens (subir nesta ordem exata — 1200x1200 px):
+  1. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/01A_capa_kit6_classico_branco.jpg
+  2. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/A1_02_resumo_detalhes_chas.jpg
+  3. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/03_como_usar_gelado_30s.jpg
+  4. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/04_como_usar_quente.jpg
+  5. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/06_sabores_e_formatos.jpg
+  6. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/07_cuidados_validade_envio.jpg
+
+- Descrição completa:
+KIT 6 CÁPSULAS ARTESANAIS DE CHÁ GOURMET — 100% SEM AÇÚCAR
+
+Feitas à mão com base cristalina de eritritol puro, frutas liofilizadas e ervas selecionadas visíveis dentro de cada cápsula. Já vêm adoçadas naturalmente na medida certa, sem açúcar e sem precisar de sachê!
+
+COMO PREPARAR:
+• GELADO EM 30 SEGUNDOS (Destaque): Coloque 1 cápsula + 50 ml de água em um copo, leve 30 segundos ao micro-ondas para dissolver e despeje na coqueteleira com bastante gelo e 150 ml de água gelada. Agite bem e aproveite!
+• QUENTE TRADICIONAL: Coloque 1 cápsula na xícara, adicione 200 ml de água quente, mexa suavemente e aguarde 8 a 10 minutos de infusão.
+
+SABORES DISPONÍVEIS (escolha pelo chat após a compra ou enviamos mix variado):
+• Hibisco Cítrico (hibisco, casca de laranja e maçã liofilizada)
+• Morango do Jardim (morango, maçã e hibisco)
+• Abacaxi Refrescante (abacaxi, hortelã e capim-limão)
+• Gengibre com Limão (gengibre, casca de limão e capim-limão)
+• Camomila com Maçã (camomila e maçã liofilizada)
+• Erva-doce com Laranja (funcho, laranja e maçã)
+• Chá Verde + Limão + Creatina (Linha Fitness — opção +4g de creatina pura/un.)
+
+FORMATOS ARTESANAIS: Rosas, Flores, Borboletas, Corações ou Cilíndrico Clássico.
+
+ENVIO & CONSERVAÇÃO:
+• Produção fresca sob encomenda com selagem térmica individual contra umidade e caixa rígida protetora.
+• Validade: 60 a 90 dias em local seco e fresco (15 °C a 25 °C).
+• ATENÇÃO: NUNCA guarde na geladeira (a umidade altera a textura cristalina do eritritol).
+
+====================================================================
+ANÚNCIO 2 — CAFÉS PRÉ-TREINO + CREATINA (KIT 6 UNIDADES — LINHA FITNESS)
+====================================================================
+- Título SEO (57 chars): Kit 6 Cubos Café Pré Treino + Creatina 4g Zero Açúcar Gym
+- Categoria sugerida: Alimentos e Bebidas > Mercearia > Infusões > Café (ou Suplementos Alimentares > Pré-Treino)
+- Tipo de anúncio: Clássico (R$ 39,90) ou Premium (R$ 44,90)
+- Preço sugerido: R$ 39,90
+- Ficha Técnica:
+  * Formato de venda: Kit (6 unidades)
+  * Formato do produto: Cubos artesanais solúveis selados individualmente
+  * Sabor: Café Gourmet Pré-Treino
+  * Creatina: +4g de creatina pura por unidade
+  * É livre de açúcar: Sim (base de eritritol puro)
+  * Tipo de embalagem: Caixa rígida + selagem térmica individual
+
+- Imagens (subir nesta ordem exata — 1200x1200 px):
+  1. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/A2_01_capa_cafes_branco.jpg
+  2. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/A2_02_resumo_detalhes_cafes.jpg
+  3. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/A2_03_como_preparar_cafe_gelado_30s.jpg
+  4. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/05_zero_acucar_beneficios.jpg
+  5. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/07_cuidados_validade_envio.jpg
+
+- Descrição completa:
+KIT 6 CUBOS ARTESANAIS DE CAFÉ PRÉ-TREINO + CREATINA (+4g/UN.) — 100% SEM AÇÚCAR
+
+Praticidade real para quem treina cedo! Cada cubinho já vem na medida exata com café gourmet, pré-treino e +4g de creatina pura em base de eritritol 100% sem açúcar.
+
+COMO PREPARAR GELADO NA COQUETELEIRA (30 SEGUNDOS):
+1. Coloque 1 cubinho em um copo pequeno com 50 ml de água.
+2. Leve 30 segundos ao micro-ondas para dissolver e formar o concentrado.
+3. Despeje na coqueteleira com bastante gelo e 150 ml de água gelada, agite bem e pronto!
+• Também pode ser tomado QUENTE com 150 a 200 ml de água ou leite quente.
+
+DIFERENCIAIS:
+• +4g de creatina pura por cubinho (sem precisar carregar potes ou medidores)
+• 100% Sem Açúcar — base de eritritol puro (índice glicêmico zero, ideal para dieta e low carb)
+• Selagem térmica individual: leve direto na mochila da academia sem vazar
+• Produção artesanal fresca entregue em caixa rígida protetora
+
+CONSERVAÇÃO:
+• Validade de 60 a 90 dias em local seco e fresco (15 °C a 25 °C).
+• ATENÇÃO: NUNCA guarde na geladeira.
+
+====================================================================
+ANÚNCIO 3 — KIT MISTO CASAL / ROTINA: 3 CHÁS + 3 CAFÉS (6 UNIDADES)
+====================================================================
+- Título SEO (60 chars): Kit Misto 6 Un 3 Chás Gourmet + 3 Cafés Creatina Zero Açúcar
+- Categoria sugerida: Alimentos e Bebidas > Mercearia > Infusões > Chás (ou Kits de Infusões)
+- Tipo de anúncio: Clássico (R$ 39,90) ou Premium (R$ 44,90)
+- Preço sugerido: R$ 39,90
+- Ficha Técnica:
+  * Formato de venda: Kit Misto (6 unidades: 3 Chás + 3 Cafés)
+  * Composição: 3 Cápsulas de Chá Gourmet + 3 Cubos Café Pré-Treino com Creatina
+  * É livre de açúcar: Sim (base de eritritol puro)
+  * Preparo: Quente ou Gelado em 30 segundos (micro-ondas + coqueteleira com gelo)
+  * Tipo de embalagem: Caixa rígida + selagem térmica individual
+
+- Imagens (subir nesta ordem exata — 1200x1200 px):
+  1. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/A3_01_capa_misto_branco.jpg
+  2. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/A3_02_resumo_detalhes_misto.jpg
+  3. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/A2_03_como_preparar_cafe_gelado_30s.jpg
+  4. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/03_como_usar_gelado_30s.jpg
+  5. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/04_como_usar_quente.jpg
+  6. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/06_sabores_e_formatos.jpg
+  7. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/07_cuidados_validade_envio.jpg
+
+- Descrição completa:
+KIT MISTO CASAL & ROTINA — 3 CHÁS GOURMET + 3 CAFÉS PRÉ-TREINO COM CREATINA (6 UNIDADES)
+
+O melhor dos dois mundos em uma única caixa rígida! Ideal para casais (ele toma café pré-treino para a academia e ela toma chá gourmet na rotina) ou para você alternar café pela manhã e chá aromático à tarde/noite.
+
+O QUE VEM NA CAIXA (6 UNIDADES SELADAS INDIVIDUALMENTE):
+• 3 Cubos de Café Gourmet Pré-Treino + 4g de Creatina (100% sem açúcar)
+• 3 Cápsulas Artesanais de Chá Gourmet com frutas liofilizadas e ervas reais (opção com +4g de creatina)
+
+MODO DE PREPARO:
+• GELADO EM 30 SEGUNDOS: 1 unidade + 50 ml de água → 30s no micro-ondas → despeje na coqueteleira com bastante gelo e 150 ml de água gelada e agite!
+• QUENTE: 1 unidade + 200 ml de água quente → mexa e aproveite (nos chás, aguarde 8–10 min de infusão).
+
+CONSERVAÇÃO:
+• 100% Sem Açúcar (base de eritritol puro — ideal para dieta low carb).
+• Validade de 60 a 90 dias em local seco e fresco (15 °C a 25 °C). NUNCA guarde na geladeira.
+
+====================================================================
+ANÚNCIO 4 — KIT PRESENTE PREMIUM COM LAÇO E TAG (6 UNIDADES)
+====================================================================
+- Título SEO (59 chars): Kit Presente 6 Cápsulas Chá Gourmet Zero Açúcar Caixa + Tag
+- Categoria sugerida: Alimentos e Bebidas > Mercearia > Infusões > Chás
+- Tipo de anúncio: PREMIUM (Parcelamento sem juros)
+- Preço sugerido: R$ 44,90
+- Ficha Técnica:
+  * Formato de venda: Kit Presente (6 unidades)
+  * Acabamento: Caixa rígida presenteável + laço de cetim + tag para dedicatória
+  * Conteúdo: 6 cápsulas de Chá Gourmet (ou opção Kit Misto 3 Chás + 3 Cafés)
+  * É livre de açúcar: Sim (base de eritritol puro)
+  * Parcelamento: Sem juros (Anúncio Premium)
+
+- Imagens (subir nesta ordem exata — 1200x1200 px):
+  1. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/01B_capa_kit6_premium_presente_branco.jpg
+  2. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/A4_02_resumo_detalhes_presente.jpg
+  3. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/02C_oferta_premium_44_90.jpg
+  4. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/03_como_usar_gelado_30s.jpg
+  5. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/04_como_usar_quente.jpg
+  6. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/06_sabores_e_formatos.jpg
+  7. https://gabriellima12457812-sketch.github.io/capsulas-cha-gourmet/mercado-livre/imagens/07_cuidados_validade_envio.jpg
+
+- Descrição completa:
+EDIÇÃO PRESENTE — CAIXA RÍGIDA COM LAÇO, TAG E 6 CÁPSULAS GOURMET (100% SEM AÇÚCAR)
+
+O presente mais criativo, sofisticado e saudável! Já chega pronto para entregar, em caixa rígida estruturada com laço de cetim e tag presenteável para você escrever sua dedicatória.
+
+O QUE VEM NESTA EDIÇÃO PRESENTE:
+• 6 cápsulas artesanais de Chá Gourmet com frutas liofilizadas e ervas selecionadas (ou opção Kit Misto com 3 Chás + 3 Cafés — informe pelo chat após a compra!)
+• Caixa rígida presenteável + laço de cetim + tag de presente inclusa
+• Selagem térmica individual contra umidade
+• Parcelamento sem juros (Anúncio Premium)
+
+MODO DE PREPARO (QUENTE OU GELADO EM 30s):
+• GELADO NA COQUETELEIRA: 1 cápsula + 50 ml de água → 30s no micro-ondas → despeje no gelo com água gelada e agite!
+• QUENTE: 1 cápsula + 200 ml de água quente → mexa suavemente e aguarde 8 a 10 minutos de infusão.
+
+CONSERVAÇÃO:
+• 100% Sem Açúcar (base de eritritol puro — ideal para low carb).
+• Validade de 60 a 90 dias em local seco (15 °C a 25 °C). NUNCA guarde na geladeira.
