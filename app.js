@@ -1184,12 +1184,32 @@ function bindEvents() {
     printSalesReceipt(order);
   });
 
-  // Área da Marca + Gerador de Recibo & Controle
-  document.getElementById('open-brand-studio')?.addEventListener('click', () => {
+  // Área da Marca oculta: abre via ?admin=1 / #marca ou 5 toques rápidos no copyright
+  const openBrandStudio = () => {
     hydrateStudioReceiptFromCurrentKit(false);
     renderOrderHistory();
     openModal('brand-studio-modal');
+  };
+
+  let secretTapCount = 0;
+  let secretTapTimer = null;
+  document.getElementById('footer-copyright')?.addEventListener('click', () => {
+    secretTapCount += 1;
+    clearTimeout(secretTapTimer);
+    if (secretTapCount >= 5) {
+      secretTapCount = 0;
+      openBrandStudio();
+      return;
+    }
+    secretTapTimer = setTimeout(() => {
+      secretTapCount = 0;
+    }, 2500);
   });
+
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('admin') === '1' || window.location.hash === '#marca') {
+    openBrandStudio();
+  }
 
   ['rec-channel', 'rec-customer', 'rec-kit', 'rec-shape', 'rec-total', 'rec-items'].forEach((id) => {
     document.getElementById(id)?.addEventListener('input', syncStudioReceiptPreview);
