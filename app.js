@@ -12,7 +12,6 @@ const state = {
   selectedKitId: 'classica', // Mais vendida pré-selecionada
   flavorQuantities: Object.fromEntries(BRAND_CONFIG.flavors.map((f) => [f.id, 0])),
   includeCreatine: true,
-  selectedShapeId: BRAND_CONFIG.shapes[0].id,
   customerName: '',
   customerNotes: '',
   currentOrderNumber: '',
@@ -34,10 +33,6 @@ function formatBRL(value) {
 
 function getSelectedKit() {
   return BRAND_CONFIG.kits.find((k) => k.id === state.selectedKitId) || BRAND_CONFIG.kits[0];
-}
-
-function getSelectedShape() {
-  return BRAND_CONFIG.shapes.find((s) => s.id === state.selectedShapeId) || BRAND_CONFIG.shapes[0];
 }
 
 function getTotalSelectedCapsules() {
@@ -178,40 +173,6 @@ async function copyTextToClipboard(text, feedbackBtn = null) {
 }
 
 // ============================================================================
-// ÍCONES SVG DOS FORMATOS
-// ============================================================================
-
-const SHAPE_SVGS = {
-  rosas: `<svg class="shape-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-    <path d="M18 26c5.5 0 10-4.2 10-9.6 0-3.4-2-6.4-5-7.6-1.2 2.4-3 3.6-5 3.6s-3.8-1.2-5-3.6c-3 1.2-5 4.2-5 7.6 0 5.4 4.5 9.6 10 9.6Z"/>
-    <path d="M18 11c2.5 0 4.5 1.9 4.5 4.3S20.5 19.6 18 19.6s-4.5-1.9-4.5-4.3c0-1.5.8-2.8 2-3.6"/>
-    <path d="M18 14.2c1.1 0 2 .8 2 1.8s-.9 1.8-2 1.8-2-.8-2-1.8"/>
-    <path d="M18 26v5M14 29c1.4 0 2.8-.6 4-1.6 1.2 1 2.6 1.6 4 1.6"/>
-  </svg>`,
-  flores: `<svg class="shape-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-    <circle cx="18" cy="18" r="3.2"/>
-    <path d="M18 7c2.4 0 4 2.4 3.2 5.2-.5 1.4-1.7 2.6-3.2 2.6s-2.7-1.2-3.2-2.6C14 9.4 15.6 7 18 7Z"/>
-    <path d="M18 29c-2.4 0-4-2.4-3.2-5.2.5-1.4 1.7-2.6 3.2-2.6s2.7 1.2 3.2 2.6c.8 2.8-.8 5.2-3.2 5.2Z"/>
-    <path d="M7 18c0-2.4 2.4-4 5.2-3.2 1.4.5 2.6 1.7 2.6 3.2s-1.2 2.7-2.6 3.2C9.4 22 7 20.4 7 18Z"/>
-    <path d="M29 18c0 2.4-2.4 4-5.2 3.2-1.4-.5-2.6-1.7-2.6-3.2s1.2-2.7 2.6-3.2c2.8-.8 5.2.8 5.2 3.2Z"/>
-  </svg>`,
-  borboletas: `<svg class="shape-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-    <path d="M18 11v15"/>
-    <path d="M18 15C14.5 9.5 7 8.5 7 14c0 3.2 2.5 5 5.6 5.2-2.5 1-4.1 3-3.6 5.4.6 2.8 4.4 3.2 7 1.2 1.1-.9 2-2.5 2-4.3"/>
-    <path d="M18 15c3.5-5.5 11-6.5 11-1 0 3.2-2.5 5-5.6 5.2 2.5 1 4.1 3 3.6 5.4-.6 2.8-4.4 3.2-7 1.2-1.1-.9-2-2.5-2-4.3"/>
-    <path d="M16 8.5c.8.8 1.5 1.8 2 2.8.5-1 1.2-2 2-2.8"/>
-  </svg>`,
-  coracoes: `<svg class="shape-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-    <path d="M18 28.5s-10-6.2-10-13.4C8 11.4 10.7 9 14 9c2 0 3.4 1.1 4 2.5.6-1.4 2-2.5 4-2.5 3.3 0 6 2.4 6 6.1 0 7.2-10 13.4-10 13.4Z"/>
-  </svg>`,
-  cilindrico: `<svg class="shape-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-    <ellipse cx="18" cy="12" rx="9" ry="3.8"/>
-    <path d="M9 12v11.5C9 25.6 13 27.3 18 27.3s9-1.7 9-3.8V12"/>
-    <path d="M13 18.5c1.4.6 3.2 1 5 1s3.6-.4 5-1" opacity="0.55"/>
-  </svg>`,
-};
-
-// ============================================================================
 // FORMATAÇÃO DA MENSAGEM DO WHATSAPP & RECIBO DE CONTROLE
 // ============================================================================
 
@@ -241,7 +202,6 @@ function getPickedFlavorsSummaryLines() {
 
 function getCurrentStorefrontOrderObject() {
   const kit = getSelectedKit();
-  const shape = getSelectedShape();
   const orderNumber = state.currentOrderNumber || generateOrderNumber();
   const dateStr = state.currentOrderDate || formatDateTimeBR();
   state.currentOrderNumber = orderNumber;
@@ -253,7 +213,6 @@ function getCurrentStorefrontOrderObject() {
     channel: 'Vitrine Online',
     customer: state.customerName.trim() || 'Não informado',
     kit: `${kit.name} (${kit.capsules} cápsulas)`,
-    shape: shape.name,
     items: getPickedFlavorsSummaryLines().join('\n'),
     notes: state.customerNotes.trim(),
     total: formatBRL(calculateTotalPrice()),
@@ -275,7 +234,6 @@ function buildWhatsAppMessage() {
   }
 
   lines.push(`*Kit escolhido:* ${order.kit}`);
-  lines.push(`*Formato das cápsulas:* ${order.shape}`);
   lines.push('');
   lines.push('*Sabores selecionados:*');
   lines.push(order.items);
@@ -301,7 +259,6 @@ function buildControlReceiptMessage(order) {
     '',
     `👤 *Cliente:* ${order.customer || 'Não informado'}`,
     `📦 *Kit:* ${order.kit}`,
-    `🌸 *Formato:* ${order.shape}`,
     '',
     `🍵 *Sabores / Detalhes:*`,
     order.items || '• Mix variado',
@@ -404,10 +361,9 @@ function printSalesReceipt(order) {
     <div class="row"><span>Canal</span><strong>${safe(order.channel)}</strong></div>
     <div class="row"><span>Cliente</span><strong>${safe(order.customer)}</strong></div>
     <div class="row"><span>Kit</span><strong>${safe(order.kit)}</strong></div>
-    <div class="row"><span>Formato</span><strong>${safe(order.shape)}</strong></div>
     <div class="items">${safe(order.items)}${order.notes ? '\n\nObs.: ' + safe(order.notes) : ''}</div>
     <div class="total"><span>Valor Total</span><strong>${safe(order.total)}</strong></div>
-    <div class="foot">Produção artesanal sob encomenda • 100% Sem Açúcar<br/>Conservar em local seco (15–25 °C) • Nunca refrigerar</div>
+    <div class="foot">Produção artesanal sob encomenda • Eritritol puro, sem açúcar<br/>Conservar em local seco e fresco • Nunca refrigerar</div>
   </div>
   <div class="actions"><button onclick="window.print()">Imprimir / Salvar PDF</button></div>
 </body>
@@ -508,7 +464,7 @@ function renderFlavors() {
       const creatinePriceHint =
         BRAND_CONFIG.creatineExtraPerCapsule > 0
           ? `+ ${formatBRL(BRAND_CONFIG.creatineExtraPerCapsule)}/un.`
-          : 'Opcional sem acréscimo';
+          : 'Sob encomenda (valor a confirmar)';
 
       return `
         <article class="${cardClasses}" data-flavor-card="${flavor.id}">
@@ -517,7 +473,7 @@ function renderFlavors() {
               <div class="flavor-title-line">
                 <span class="flavor-dot dot-${flavor.accent}" aria-hidden="true"></span>
                 <h4 class="flavor-name">${flavor.name}</h4>
-                ${flavor.isFitness ? '<span class="fitness-tag">Linha Fitness</span>' : ''}
+                ${flavor.isFitness ? '<span class="fitness-tag">Creatina opcional</span>' : ''}
               </div>
               <p class="flavor-ingredients">${flavor.ingredients}</p>
               <p class="flavor-note">${flavor.note}</p>
@@ -554,7 +510,7 @@ function renderFlavors() {
                       id="toggle-creatine"
                       ${state.includeCreatine ? 'checked' : ''}
                     />
-                    <span>Incluir ${BRAND_CONFIG.creatineLabel} neste sabor</span>
+                    <span>Creatina opcional — adicional de 5 g por cápsula, sob encomenda</span>
                   </label>
                   <span class="creatine-price-hint">${creatinePriceHint}</span>
                 </div>
@@ -581,39 +537,6 @@ function renderFlavors() {
       updateAllSummaries();
     });
   }
-}
-
-function renderShapes() {
-  const container = document.getElementById('shape-options');
-  if (!container) return;
-
-  container.innerHTML = BRAND_CONFIG.shapes
-    .map((shape) => {
-      const selected = shape.id === state.selectedShapeId;
-      return `
-        <button
-          type="button"
-          class="shape-card ${selected ? 'is-selected' : ''}"
-          role="radio"
-          aria-checked="${selected}"
-          data-shape-id="${shape.id}"
-          id="shape-option-${shape.id}"
-        >
-          ${SHAPE_SVGS[shape.id] || ''}
-          <strong>${shape.name}</strong>
-          <small>${shape.subtitle}</small>
-        </button>
-      `;
-    })
-    .join('');
-
-  container.querySelectorAll('[data-shape-id]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.selectedShapeId = btn.dataset.shapeId;
-      renderShapes();
-      updateAllSummaries();
-    });
-  });
 }
 
 function renderFaqs() {
@@ -655,7 +578,7 @@ function updateSlotMeter() {
   if (statusText) {
     statusText.textContent =
       remaining === 0
-        ? `${kit.name} completa! Pronta para escolher o formato.`
+        ? `${kit.name} completa! Pronta para enviar no WhatsApp.`
         : remaining === 1
           ? 'Falta apenas 1 cápsula para completar sua caixa'
           : `Faltam ${remaining} cápsulas para completar sua caixa`;
@@ -670,7 +593,6 @@ function updateSlotMeter() {
 
 function updateAllSummaries() {
   const kit = getSelectedKit();
-  const shape = getSelectedShape();
   const totalSelected = getTotalSelectedCapsules();
   const remaining = Math.max(0, kit.capsules - totalSelected);
   const totalPrice = calculateTotalPrice();
@@ -678,15 +600,13 @@ function updateAllSummaries() {
 
   updateSlotMeter();
 
-  // Resumo na seção 04
+  // Resumo na seção 03
   const summaryKitBadge = document.getElementById('summary-kit-badge');
-  const summaryShape = document.getElementById('summary-shape');
   const summaryCount = document.getElementById('summary-count');
   const summaryTotalPrice = document.getElementById('summary-total-price');
   const summaryFlavorsList = document.getElementById('summary-flavors-list');
 
   if (summaryKitBadge) summaryKitBadge.textContent = `${kit.name} (${kit.capsules} un.)`;
-  if (summaryShape) summaryShape.textContent = shape.name;
   if (summaryCount) summaryCount.textContent = `${totalSelected} de ${kit.capsules} escolhidas`;
   if (summaryTotalPrice) summaryTotalPrice.textContent = formatBRL(totalPrice);
 
@@ -701,7 +621,7 @@ function updateAllSummaries() {
             .map((f) => {
               const extra = f.hasCreatineOption
                 ? state.includeCreatine
-                  ? ' (+4g creatina)'
+                  ? ' (+5g creatina, sob encomenda)'
                   : ' (sem creatina)'
                 : '';
               return `<li><span>${f.name}${extra}</span><strong>${state.flavorQuantities[f.id]}x</strong></li>`;
@@ -906,7 +826,6 @@ function getStudioReceiptOrder() {
     channel: document.getElementById('rec-channel')?.value.trim() || 'Instagram / WhatsApp',
     customer: document.getElementById('rec-customer')?.value.trim() || 'Não informado',
     kit: document.getElementById('rec-kit')?.value.trim() || 'Caixa Clássica (10 cápsulas)',
-    shape: document.getElementById('rec-shape')?.value.trim() || 'Rosas',
     items: document.getElementById('rec-items')?.value.trim() || '• Mix variado',
     notes: '',
     total: document.getElementById('rec-total')?.value.trim() || 'R$ 39,00',
@@ -925,7 +844,6 @@ function hydrateStudioReceiptFromCurrentKit(forceNewNumber = false) {
   const numInput = document.getElementById('rec-order-num');
   const customerInput = document.getElementById('rec-customer');
   const kitInput = document.getElementById('rec-kit');
-  const shapeInput = document.getElementById('rec-shape');
   const totalInput = document.getElementById('rec-total');
   const itemsInput = document.getElementById('rec-items');
 
@@ -933,10 +851,8 @@ function hydrateStudioReceiptFromCurrentKit(forceNewNumber = false) {
     numInput.value = generateOrderNumber();
   }
   const kit = getSelectedKit();
-  const shape = getSelectedShape();
   if (customerInput && state.customerName.trim()) customerInput.value = state.customerName.trim();
   if (kitInput) kitInput.value = `${kit.name} (${kit.capsules} cápsulas)`;
-  if (shapeInput) shapeInput.value = shape.name;
   if (totalInput) totalInput.value = formatBRL(calculateTotalPrice());
   if (itemsInput) {
     const picked = getPickedFlavorsSummaryLines().join('\n');
@@ -1211,7 +1127,7 @@ function bindEvents() {
     openBrandStudio();
   }
 
-  ['rec-channel', 'rec-customer', 'rec-kit', 'rec-shape', 'rec-total', 'rec-items'].forEach((id) => {
+  ['rec-channel', 'rec-customer', 'rec-kit', 'rec-total', 'rec-items'].forEach((id) => {
     document.getElementById(id)?.addEventListener('input', syncStudioReceiptPreview);
   });
 
@@ -1269,7 +1185,6 @@ function init() {
   hydrateBrandIdentity();
   renderKits();
   renderFlavors();
-  renderShapes();
   renderFaqs();
   renderBrandStudio();
   updateAllSummaries();
